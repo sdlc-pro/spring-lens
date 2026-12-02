@@ -1,22 +1,20 @@
 package com.sdlcpro.springlens.insight.bean;
 
-import com.sdlcpro.springlens.matcher.Matcher;
+import com.sdlcpro.springlens.insight.support.matcher.CollectionContainsMatcher;
 import com.sdlcpro.springlens.model.bean.BeanRole;
 import com.sdlcpro.springlens.util.DefensiveCopies;
 
 import java.util.Set;
 
-public class BeanRoleMatcher<T extends BeanRoleProvider> implements Matcher<T> {
-    private final Set<BeanRole> beanRoles;
+public class BeanRoleMatcher<T extends BeanRoleProvider> extends CollectionContainsMatcher<T, BeanRole> {
 
     public BeanRoleMatcher(Set<BeanRole> beanRoles) {
-        this.beanRoles = DefensiveCopies.immutableEnumSetOrEmpty(beanRoles);
+        super(DefensiveCopies.immutableEnumSetOrEmpty(beanRoles));
     }
 
+
     @Override
-    public boolean matches(T context) {
-        return context != null
-                && !this.beanRoles.isEmpty()
-                && this.beanRoles.contains(context.getBeanRole());
+    protected BeanRole getProvidedValue(T context) {
+        return context.getBeanRole();
     }
 }
