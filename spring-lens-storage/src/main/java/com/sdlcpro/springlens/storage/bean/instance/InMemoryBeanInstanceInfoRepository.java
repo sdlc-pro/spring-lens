@@ -73,7 +73,7 @@ public class InMemoryBeanInstanceInfoRepository implements BeanInstanceInfoRepos
         } else {
             this.lock.lock();
             try {
-                if (this.nonSingletonInstancesDeque.size() >= NON_SINGLETON_INSTANCE_CAPACITY) {
+                while (this.nonSingletonInstancesDeque.size() >= NON_SINGLETON_INSTANCE_CAPACITY) {
                     this.nonSingletonInstancesDeque.removeFirst();
                 }
                 this.nonSingletonInstancesDeque.addLast(beanInstanceInfo);
