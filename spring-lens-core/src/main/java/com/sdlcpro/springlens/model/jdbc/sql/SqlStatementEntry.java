@@ -1,4 +1,4 @@
-package com.sdlcpro.springlens.model.jdbc;
+package com.sdlcpro.springlens.model.jdbc.sql;
 
 import com.sdlcpro.springlens.util.Preconditions;
 

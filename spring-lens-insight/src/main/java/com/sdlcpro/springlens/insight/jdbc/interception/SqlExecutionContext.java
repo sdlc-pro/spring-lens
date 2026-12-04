@@ -1,7 +1,7 @@
 package com.sdlcpro.springlens.insight.jdbc.interception;
 
-import com.sdlcpro.springlens.model.jdbc.SqlExecutionType;
-import com.sdlcpro.springlens.model.jdbc.SqlStatementEntry;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionType;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlStatementEntry;
 import com.sdlcpro.springlens.util.ExecutionUtils;
 
 import java.sql.Connection;

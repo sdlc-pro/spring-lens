@@ -1,4 +1,4 @@
-package com.sdlcpro.springlens.model.jdbc;
+package com.sdlcpro.springlens.model.jdbc.sql;
 
 /**
  * Represents the result of a SQL query execution tracked by Spring Lens.
