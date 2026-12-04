@@ -1,7 +1,8 @@
-package com.sdlcpro.springlens.storage.jdbc;
+package com.sdlcpro.springlens.storage.jdbc.sql;
 
 import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionInfo;
 import com.sdlcpro.springlens.repository.jdbc.SqlExecutionInfoRepository;
+import com.sdlcpro.springlens.storage.jdbc.sql.SqlExecutionInfoPersistenceHandler;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
