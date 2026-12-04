@@ -1,6 +1,6 @@
 package com.sdlcpro.springlens.listener.jdbc;
 
-import com.sdlcpro.springlens.model.jdbc.SqlExecutionInfo;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionInfo;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;

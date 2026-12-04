@@ -1,7 +1,11 @@
 
-package com.sdlcpro.springlens.model.jdbc;
+package com.sdlcpro.springlens.model.jdbc.jdbc;
 
 import com.sdlcpro.springlens.model.ErrorInfo;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionInfo;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionStatus;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionType;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlStatementEntry;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;

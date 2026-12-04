@@ -1,5 +1,7 @@
-package com.sdlcpro.springlens.model.jdbc;
+package com.sdlcpro.springlens.model.jdbc.jdbc;
 
+import com.sdlcpro.springlens.model.jdbc.sql.SqlCategory;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlStatementEntry;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
