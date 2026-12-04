@@ -2,7 +2,7 @@ package com.sdlcpro.springlens.storage.jdbc;
 
 import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
 import com.sdlcpro.springlens.listener.jdbc.SqlExecutionInfoCollectListener;
-import com.sdlcpro.springlens.model.jdbc.SqlExecutionInfo;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionInfo;
 import com.sdlcpro.springlens.repository.jdbc.SqlExecutionInfoRepository;
 
 /**

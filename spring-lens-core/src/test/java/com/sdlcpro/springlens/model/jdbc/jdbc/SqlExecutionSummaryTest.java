@@ -1,5 +1,9 @@
-package com.sdlcpro.springlens.model.jdbc;
+package com.sdlcpro.springlens.model.jdbc.jdbc;
 
+import com.sdlcpro.springlens.model.jdbc.sql.SqlCategory;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionStatus;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionSummary;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionType;
 import org.junit.jupiter.api.Test;
 
 import java.util.EnumMap;

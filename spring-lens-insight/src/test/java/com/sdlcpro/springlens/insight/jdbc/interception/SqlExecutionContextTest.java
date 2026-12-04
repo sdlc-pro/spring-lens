@@ -1,8 +1,8 @@
 package com.sdlcpro.springlens.insight.jdbc.interception;
 
-import com.sdlcpro.springlens.model.jdbc.SqlCategory;
-import com.sdlcpro.springlens.model.jdbc.SqlExecutionType;
-import com.sdlcpro.springlens.model.jdbc.SqlStatementEntry;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlCategory;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionType;
+import com.sdlcpro.springlens.model.jdbc.sql.SqlStatementEntry;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
