@@ -3,7 +3,7 @@ package com.sdlcpro.springlens.model.transaction;
 /**
  * Outcome of a Spring transaction execution recorded by Spring-Lens.
  */
-public enum TransactionStatus {
+public enum TransactionExecutionStatus {
     /** The transaction completed and its changes were committed. */
     COMMITTED("Committed"),
     /** The transaction was rolled back and its changes were discarded. */
@@ -13,7 +13,7 @@ public enum TransactionStatus {
 
     private final String label;
 
-    TransactionStatus(String label) {
+    TransactionExecutionStatus(String label) {
         this.label = label;
     }
 
