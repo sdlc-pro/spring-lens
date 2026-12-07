@@ -27,6 +27,7 @@ import java.util.List;
  * </ul>
  *
  * @param executionId   unique identifier of the SQL execution
+ * @param dataSourceId   unique identifier of the DataSource
  * @param statements    SQL statements executed during this execution
  * @param executionType type of SQL execution
  * @param executedThread name of the thread performing the execution
@@ -38,6 +39,8 @@ import java.util.List;
 public record SqlExecutionInfo(
 
         String executionId,
+
+        String dataSourceId,
 
         List<SqlStatementEntry> statements,
 
@@ -62,13 +65,18 @@ public record SqlExecutionInfo(
      * @throws IllegalArgumentException if executionId or executionType
      *                                  or status is null, or durationNanos
      *                                  is negative
-     * @throws NullPointerException if the statements collection contains
-     *                              a null element
+     * @throws NullPointerException     if the statements collection contains
+     *                                  a null element
      */
     public SqlExecutionInfo {
-        Preconditions.requireNonNull(
+        Preconditions.hasText(
                 executionId,
-                "executionId must not be null"
+                "executionId must not be blank"
+        );
+
+        Preconditions.hasText(
+                dataSourceId,
+                "dataSourceId must not be blank"
         );
 
         Preconditions.requireNonNull(
