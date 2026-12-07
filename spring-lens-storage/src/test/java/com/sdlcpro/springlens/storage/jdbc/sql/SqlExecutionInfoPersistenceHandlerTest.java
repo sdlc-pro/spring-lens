@@ -1,4 +1,4 @@
-package com.sdlcpro.springlens.storage.jdbc;
+package com.sdlcpro.springlens.storage.jdbc.sql;
 
 import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionInfo;
 import com.sdlcpro.springlens.repository.jdbc.SqlExecutionInfoRepository;

@@ -1,4 +1,4 @@
-package com.sdlcpro.springlens.storage.jdbc;
+package com.sdlcpro.springlens.storage.jdbc.sql;
 
 import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
 import com.sdlcpro.springlens.listener.jdbc.SqlExecutionInfoCollectListener;
