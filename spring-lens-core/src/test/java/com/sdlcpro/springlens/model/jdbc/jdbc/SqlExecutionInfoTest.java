@@ -19,6 +19,8 @@ class SqlExecutionInfoTest {
 
     private static final String EXECUTION_ID = "sql-execution-123";
 
+    private static final String DATASOURCE_ID = "datasource-123";
+
     private static final Instant EXECUTED_AT = Instant.parse("2026-11-05T10:00:00Z");
 
     private static final String EXECUTED_THREAD = "main";
@@ -34,6 +36,7 @@ class SqlExecutionInfoTest {
     ) {
         return new SqlExecutionInfo(
                 EXECUTION_ID,
+                DATASOURCE_ID,
                 statements,
                 EXECUTION_TYPE,
                 EXECUTED_THREAD,
@@ -63,6 +66,7 @@ class SqlExecutionInfoTest {
     void shouldAcceptZeroDuration() {
         SqlExecutionInfo info = new SqlExecutionInfo(
                 EXECUTION_ID,
+                DATASOURCE_ID,
                 List.of(),
                 EXECUTION_TYPE,
                 EXECUTED_THREAD,
@@ -81,6 +85,7 @@ class SqlExecutionInfoTest {
                 IllegalArgumentException.class,
                 () -> new SqlExecutionInfo(
                         null,
+                        DATASOURCE_ID,
                         List.of(),
                         EXECUTION_TYPE,
                         EXECUTED_THREAD,
@@ -103,6 +108,7 @@ class SqlExecutionInfoTest {
                 IllegalArgumentException.class,
                 () -> new SqlExecutionInfo(
                         EXECUTION_ID,
+                        DATASOURCE_ID,
                         List.of(),
                         null,
                         EXECUTED_THREAD,
@@ -120,6 +126,7 @@ class SqlExecutionInfoTest {
                 IllegalArgumentException.class,
                 () -> new SqlExecutionInfo(
                         EXECUTION_ID,
+                        DATASOURCE_ID,
                         List.of(),
                         EXECUTION_TYPE,
                         EXECUTED_THREAD,
@@ -142,6 +149,7 @@ class SqlExecutionInfoTest {
                 IllegalArgumentException.class,
                 () -> new SqlExecutionInfo(
                         EXECUTION_ID,
+                        DATASOURCE_ID,
                         List.of(),
                         EXECUTION_TYPE,
                         EXECUTED_THREAD,
@@ -223,6 +231,7 @@ class SqlExecutionInfoTest {
 
         SqlExecutionInfo info = new SqlExecutionInfo(
                 EXECUTION_ID,
+                DATASOURCE_ID,
                 List.of(),
                 EXECUTION_TYPE,
                 EXECUTED_THREAD,
