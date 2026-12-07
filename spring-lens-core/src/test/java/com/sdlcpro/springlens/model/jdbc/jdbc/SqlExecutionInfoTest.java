@@ -97,7 +97,7 @@ class SqlExecutionInfoTest {
         );
 
         assertEquals(
-                "executionId must not be null",
+                "executionId must not be blank",
                 exception.getMessage()
         );
     }
