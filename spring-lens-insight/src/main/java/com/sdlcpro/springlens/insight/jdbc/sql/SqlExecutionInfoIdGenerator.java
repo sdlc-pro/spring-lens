@@ -5,14 +5,14 @@ import com.sdlcpro.springlens.util.RandomIdGenerator;
 /**
  * Strategy for generating identifiers for intercepted SQL executions.
  */
-public interface SqlExecutionIdGenerator {
+public interface SqlExecutionInfoIdGenerator {
 
     /**
      * Returns the shared default generator for SQL execution identifiers.
      *
      * @return the random id generator
      */
-    static SqlExecutionIdGenerator getDefaultInstance() {
+    static SqlExecutionInfoIdGenerator getDefaultInstance() {
         return () -> RandomIdGenerator.generate(RandomIdGenerator.Length._16);
     }
 

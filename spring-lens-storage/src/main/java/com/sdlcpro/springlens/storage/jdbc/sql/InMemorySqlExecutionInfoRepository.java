@@ -58,22 +58,22 @@ public class InMemorySqlExecutionInfoRepository implements SqlExecutionInfoRepos
 
     @Override
     public void save(SqlExecutionInfo sqlExecutionInfo) {
-        Preconditions.requireNonNull(sqlExecutionInfo, "sqlExecutionInfo must not be null");
+        Preconditions.requireNonNull(sqlExecutionInfo, "The instance of sqlExecutionInfo must not be null");
 
         this.lock.lock();
         try {
-            if (this.sqlExecutionInfoMap.containsKey(sqlExecutionInfo.executionId())) {
-                logger.debug("Duplicate SQL execution ID '{}' detected. Skipping SQL execution info storage",
-                        sqlExecutionInfo.executionId());
+            if (this.sqlExecutionInfoMap.containsKey(sqlExecutionInfo.id())) {
+                logger.debug("Duplicate SQL execution info ID '{}' detected. Skipping SQL execution info",
+                        sqlExecutionInfo.id());
                 return;
             }
 
             while (this.sqlExecutionInfos.size() >= this.capacity) {
                 var removedInfo = this.sqlExecutionInfos.removeFirst();
-                this.sqlExecutionInfoMap.remove(removedInfo.executionId());
+                this.sqlExecutionInfoMap.remove(removedInfo.id());
             }
 
-            this.sqlExecutionInfoMap.put(sqlExecutionInfo.executionId(), sqlExecutionInfo);
+            this.sqlExecutionInfoMap.put(sqlExecutionInfo.id(), sqlExecutionInfo);
             this.sqlExecutionInfos.addLast(sqlExecutionInfo);
         } finally {
             this.lock.unlock();

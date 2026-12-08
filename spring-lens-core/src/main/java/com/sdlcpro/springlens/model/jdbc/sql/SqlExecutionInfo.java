@@ -19,14 +19,14 @@ import java.util.List;
  *
  * <p>Validation rules:</p>
  * <ul>
- *     <li>executionId must not be null.</li>
+ *     <li>id must not be null.</li>
  *     <li>executionType must not be null.</li>
  *     <li>durationNanos must be greater than or equal to zero.</li>
  *     <li>status must not be null.</li>
  *     <li>null statements are normalized to an empty immutable list.</li>
  * </ul>
  *
- * @param executionId   unique identifier of the SQL execution
+ * @param id   unique identifier of the SQL execution info
  * @param dataSourceId   unique identifier of the DataSource
  * @param statements    SQL statements executed during this execution
  * @param executionType type of SQL execution
@@ -38,7 +38,7 @@ import java.util.List;
  */
 public record SqlExecutionInfo(
 
-        String executionId,
+        String id,
 
         String dataSourceId,
 
@@ -62,7 +62,7 @@ public record SqlExecutionInfo(
      * Validates the record components and creates an immutable
      * defensive copy of the SQL statements collection.
      *
-     * @throws IllegalArgumentException if executionId or executionType
+     * @throws IllegalArgumentException if id or executionType
      *                                  or status is null, or durationNanos
      *                                  is negative
      * @throws NullPointerException     if the statements collection contains
@@ -70,8 +70,8 @@ public record SqlExecutionInfo(
      */
     public SqlExecutionInfo {
         Preconditions.hasText(
-                executionId,
-                "executionId must not be blank"
+                id,
+                "id must not be blank"
         );
 
         Preconditions.hasText(
