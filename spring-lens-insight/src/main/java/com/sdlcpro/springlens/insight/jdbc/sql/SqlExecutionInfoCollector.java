@@ -27,7 +27,7 @@ public final class SqlExecutionInfoCollector implements SqlExecutionListener {
         Throwable error = context.getError();
         SqlExecutionStatus status = error == null ? SqlExecutionStatus.SUCCESS : SqlExecutionStatus.FAILED;
         var sqlQueryExecutionInfo = new SqlExecutionInfo(
-                SqlExecutionIdGenerator.getDefaultInstance().generate(),
+                SqlExecutionInfoIdGenerator.getDefaultInstance().generate(),
                 context.getDataSourceId(),
                 context.getStatements(),
                 context.getExecutionType(),

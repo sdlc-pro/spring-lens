@@ -197,7 +197,7 @@ class InMemorySqlExecutionInfoRepositoryTest {
 
         assertThat(repository.count()).isEqualTo(3);
         assertThat(repository.findAll())
-                .extracting(SqlExecutionInfo::executionId)
+                .extracting(SqlExecutionInfo::id)
                 .containsExactly("execution-18", "execution-19", "execution-20");
     }
 
@@ -539,14 +539,14 @@ class InMemorySqlExecutionInfoRepositoryTest {
         assertThat(repository.findAll()).hasSize(totalEntries);
 
         assertThat(repository.findAll())
-                .extracting(SqlExecutionInfo::executionId)
+                .extracting(SqlExecutionInfo::id)
                 .doesNotHaveDuplicates();
 
         assertThat(repository.getSqlExecutionSummary().totalSqlExecutions())
                 .isEqualTo(totalEntries);
 
         for (SqlExecutionInfo info : repository.findAll()) {
-            assertThat(repository.findById(info.executionId()))
+            assertThat(repository.findById(info.id()))
                     .contains(info);
         }
     }
@@ -657,11 +657,11 @@ class InMemorySqlExecutionInfoRepositoryTest {
         var retainedEntries = repository.findAll();
 
         assertThat(retainedEntries)
-                .extracting(SqlExecutionInfo::executionId)
+                .extracting(SqlExecutionInfo::id)
                 .doesNotHaveDuplicates();
 
         for (SqlExecutionInfo info : retainedEntries) {
-            assertThat(repository.findById(info.executionId()))
+            assertThat(repository.findById(info.id()))
                     .contains(info);
         }
 

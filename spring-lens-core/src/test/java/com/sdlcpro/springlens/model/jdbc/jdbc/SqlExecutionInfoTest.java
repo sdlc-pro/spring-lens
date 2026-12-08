@@ -52,7 +52,7 @@ class SqlExecutionInfoTest {
         SqlExecutionInfo info = createValidExecutionInfo(List.of());
 
         assertNotNull(info);
-        assertEquals(EXECUTION_ID, info.executionId());
+        assertEquals(EXECUTION_ID, info.id());
         assertEquals(EXECUTION_TYPE, info.executionType());
         assertEquals(EXECUTED_THREAD, info.executedThread());
         assertEquals(EXECUTED_AT, info.executedAt());
@@ -97,7 +97,7 @@ class SqlExecutionInfoTest {
         );
 
         assertEquals(
-                "executionId must not be blank",
+                "id must not be blank",
                 exception.getMessage()
         );
     }
