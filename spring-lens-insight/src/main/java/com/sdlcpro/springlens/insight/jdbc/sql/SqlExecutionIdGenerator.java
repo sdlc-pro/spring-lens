@@ -1,20 +1,19 @@
-package com.sdlcpro.springlens.insight.jdbc;
+package com.sdlcpro.springlens.insight.jdbc.sql;
+
+import com.sdlcpro.springlens.util.RandomIdGenerator;
 
 /**
  * Strategy for generating identifiers for intercepted SQL executions.
- *
- * <p>The default implementation is the thread-safe singleton
- * {@link RandomSqlExecutionIdGenerator}.</p>
  */
 public interface SqlExecutionIdGenerator {
 
     /**
      * Returns the shared default generator for SQL execution identifiers.
      *
-     * @return the singleton {@link RandomSqlExecutionIdGenerator} instance
+     * @return the random id generator
      */
     static SqlExecutionIdGenerator getDefaultInstance() {
-        return RandomSqlExecutionIdGenerator.getInstance();
+        return () -> RandomIdGenerator.generate(RandomIdGenerator.Length._16);
     }
 
     /**
