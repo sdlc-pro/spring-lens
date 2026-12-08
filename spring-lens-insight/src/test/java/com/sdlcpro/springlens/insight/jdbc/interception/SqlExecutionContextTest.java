@@ -5,24 +5,27 @@ import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionType;
 import com.sdlcpro.springlens.model.jdbc.sql.SqlStatementEntry;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.sql.Connection;
 import java.time.Instant;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.*;
 
+@ExtendWith(MockitoExtension.class)
 class SqlExecutionContextTest {
+
+    @Mock
+    private Connection mockConnection;
+
 
     @Test
     @DisplayName("Should initialize context correctly with default empty statement list and captured thread")
     void initialization_setsDefaultsCorrectly() {
-        Connection mockConnection = Mockito.mock(Connection.class);
-        SqlExecutionContext context = new SqlExecutionContext(mockConnection, SqlExecutionType.SIMPLE);
+        SqlExecutionContext context = new SqlExecutionContext("datasource-1", this.mockConnection, SqlExecutionType.SIMPLE);
 
         assertSame(mockConnection, context.getConnection());
         assertEquals(SqlExecutionType.SIMPLE, context.getExecutionType());
@@ -35,19 +38,39 @@ class SqlExecutionContextTest {
     }
 
     @Test
-    @DisplayName("Should default to SIMPLE execution type if null is passed to constructor")
-    void initialization_nullExecutionType_defaultsToSimple() {
-        Connection mockConnection = Mockito.mock(Connection.class);
-        SqlExecutionContext context = new SqlExecutionContext(mockConnection, null);
+    @DisplayName("Should not initialized with null dataSourceId")
+    void initialization_null_DataSourceId() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new SqlExecutionContext(null, this.mockConnection, SqlExecutionType.SIMPLE),
+                "The value of dataSourceId must not be blank"
+        );
+    }
 
-        assertEquals(SqlExecutionType.SIMPLE, context.getExecutionType());
+    @Test
+    @DisplayName("Should not initialized with null Connection")
+    void initialization_null_Connection() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new SqlExecutionContext("datasource-1", null, SqlExecutionType.SIMPLE),
+                "The connection instance must not be null"
+        );
+    }
+
+    @Test
+    @DisplayName("Should not initialized with null SqlExecutionType")
+    void initialization_null_SqlExecutionType() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> new SqlExecutionContext("datasource-1", this.mockConnection, null),
+                "The value of executionType must not be null"
+        );
     }
 
     @Test
     @DisplayName("Should correctly update and retrieve telemetry state via package-private setters")
     void stateTransitions_updateAndRetrieveSuccessfully() {
-        Connection mockConnection = Mockito.mock(Connection.class);
-        SqlExecutionContext context = new SqlExecutionContext(mockConnection, SqlExecutionType.BATCH);
+        SqlExecutionContext context = new SqlExecutionContext("datasource-1", this.mockConnection, SqlExecutionType.BATCH);
 
         Instant now = Instant.now();
         Throwable testError = new RuntimeException("DB Connection Timeout");
@@ -68,7 +91,7 @@ class SqlExecutionContextTest {
     @Test
     @DisplayName("Should handle null statement list gracefully by falling back to an empty list")
     void setStatements_nullInput_fallsBackToEmptyList() {
-        SqlExecutionContext context = new SqlExecutionContext(null, SqlExecutionType.SIMPLE);
+        SqlExecutionContext context = new SqlExecutionContext("datasource-1", this.mockConnection, SqlExecutionType.SIMPLE);
         context.setStatements(null);
 
         assertNotNull(context.getStatements());
