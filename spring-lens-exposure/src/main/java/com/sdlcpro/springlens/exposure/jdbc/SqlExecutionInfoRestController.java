@@ -48,7 +48,7 @@ public class SqlExecutionInfoRestController {
                     containsIgnoreCaseIfPresent("statements.category", category, SqlCategory::valueOf),
                     orIfPresent(
                             search,
-                            containsIgnoreCaseIfPresent("executionId", search),
+                            containsIgnoreCaseIfPresent("id", search),
                             containsIgnoreCaseIfPresent("dataSourceId", search),
                             containsIgnoreCaseIfPresent("statements.sql", search),
                             containsIgnoreCaseIfPresent("executedThread", search)
@@ -59,11 +59,11 @@ public class SqlExecutionInfoRestController {
         });
     }
 
-    @GetMapping(value = "/{executionId}", produces = SpringLensMediaType.APPLICATION_SPRING_LENS_JSON_VALUE)
-    public ResponseEntity<?> getSqlExecution(@PathVariable("executionId") String executionId) {
+    @GetMapping(value = "/{id}", produces = SpringLensMediaType.APPLICATION_SPRING_LENS_JSON_VALUE)
+    public ResponseEntity<?> getSqlExecution(@PathVariable("id") String id) {
         return ApiResponseHandler.handle(
-                () -> this.sqlExecutionInfoRepository.findById(executionId),
-                "No SQL execution info found by sql executionId: '%s'".formatted(executionId)
+                () -> this.sqlExecutionInfoRepository.findById(id),
+                "No SQL execution info found by id: '%s'".formatted(id)
         );
     }
 
