@@ -3,6 +3,7 @@ package com.sdlcpro.springlens.insight.jdbc.interception;
 import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionType;
 import com.sdlcpro.springlens.model.jdbc.sql.SqlStatementEntry;
 import com.sdlcpro.springlens.util.ExecutionUtils;
+import com.sdlcpro.springlens.util.Preconditions;
 
 import java.sql.Connection;
 import java.time.Instant;
@@ -19,7 +20,7 @@ import java.util.List;
  * {@code com.sdlcpro.springlens.insight.jdbc.interception} package.</p>
  */
 public final class SqlExecutionContext {
-
+    private final String dataSourceId;
     private final Connection connection;
     private final SqlExecutionType executionType;
     private final String executedThread;
@@ -38,11 +39,22 @@ public final class SqlExecutionContext {
      * @param connection    the underlying JDBC connection being intercepted
      * @param executionType the type of execution (e.g., SIMPLE or BATCH)
      */
-    public SqlExecutionContext(Connection connection, SqlExecutionType executionType) {
-        this.connection = connection;
-        this.executionType = executionType != null ? executionType : SqlExecutionType.SIMPLE;
+    public SqlExecutionContext(String dataSourceId, Connection connection, SqlExecutionType executionType) {
+        Preconditions.hasText(dataSourceId, "The value of dataSourceId must not be blank");
+        this.dataSourceId = dataSourceId;
+        this.connection = Preconditions.requireNonNull(connection, "The connection instance must not be null");
+        this.executionType = Preconditions.requireNonNull(executionType, "The value of executionType must not be null");
         this.executedThread = ExecutionUtils.currentThreadLabel();
         this.statements = List.of();
+    }
+
+    /**
+     * Return spring lens intercepted DataSource id
+     *
+     * @return data source id
+     */
+    public String getDataSourceId() {
+        return dataSourceId;
     }
 
     /**
