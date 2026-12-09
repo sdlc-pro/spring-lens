@@ -11,14 +11,14 @@ import com.sdlcpro.springlens.util.Preconditions;
  *
  * <p>Validation rules:</p>
  * <ul>
- *     <li>dataSourceId must not be null or blank.</li>
+ *     <li>id must not be null or blank.</li>
  *     <li>implementedClass must not be null or blank.</li>
  *     <li>jdbcUrl must not be null or blank.</li>
  *     <li>username, driverName, driverVersion and databaseProductName are
  *     optional metadata and may be {@code null}.</li>
  * </ul>
  *
- * @param dataSourceId        identifier of the datasource, unique within the application
+ * @param id        identifier of the datasource, unique within the application
  * @param implementedClass    fully qualified name of the datasource implementation class
  * @param jdbcUrl             JDBC URL the datasource connects to
  * @param username            username used to open connections, when the driver exposes it
@@ -28,7 +28,7 @@ import com.sdlcpro.springlens.util.Preconditions;
  */
 public record DataSourceInfo(
 
-        String dataSourceId,
+        String id,
 
         String implementedClass,
 
@@ -47,13 +47,13 @@ public record DataSourceInfo(
     /**
      * Validates the required identity fields of the datasource.
      *
-     * @throws IllegalArgumentException if dataSourceId, implementedClass or
+     * @throws IllegalArgumentException if id, implementedClass or
      *                                  jdbcUrl is null or blank
      */
     public DataSourceInfo {
         Preconditions.hasText(
-                dataSourceId,
-                "The value of dataSourceId must not be blank"
+                id,
+                "The value of id must not be blank"
         );
 
         Preconditions.hasText(
