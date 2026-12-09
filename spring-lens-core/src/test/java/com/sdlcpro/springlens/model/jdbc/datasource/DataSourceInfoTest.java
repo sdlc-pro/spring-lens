@@ -19,7 +19,7 @@ class DataSourceInfoTest {
                 "PostgreSQL"
         );
 
-        assertThat(info.dataSourceId()).isEqualTo("primary");
+        assertThat(info.id()).isEqualTo("primary");
         assertThat(info.implementedClass()).isEqualTo("com.zaxxer.hikari.HikariDataSource");
         assertThat(info.jdbcUrl()).isEqualTo("jdbc:postgresql://localhost:5432/app");
         assertThat(info.username()).isEqualTo("app");
@@ -58,7 +58,7 @@ class DataSourceInfoTest {
                 null
         ))
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("The value of dataSourceId must not be blank");
+                .hasMessage("The value of id must not be blank");
     }
 
     @Test

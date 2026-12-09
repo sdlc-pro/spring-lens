@@ -4,4 +4,5 @@ com.sdlcpro.springlens.autoconfigure.bean.definition.SpringLensBeanDefinitionInf
 com.sdlcpro.springlens.autoconfigure.bean.instance.SpringLensBeanInstanceInfoAutoConfiguration
 com.sdlcpro.springlens.autoconfigure.bean.condition.SpringLensConditionReportAutoConfiguration
 com.sdlcpro.springlens.autoconfigure.http.request.SpringLensHttpRequestInfoAutoConfiguration
+com.sdlcpro.springlens.autoconfigure.jdbc.datasource.SpringLensDataSourceInfoAutoConfiguration
 com.sdlcpro.springlens.autoconfigure.jdbc.sql.SpringLensSqlExecutionInfoAutoConfiguration
