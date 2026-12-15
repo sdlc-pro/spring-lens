@@ -261,7 +261,6 @@ public final class TransactionInfoCollector implements TransactionPhaseListener,
         this.finish(builder);
     }
 
-
     private String generateTransactionCompletedDescription(TransactionExecutionStatus status, Throwable throwable) {
         var description = new StringBuilder("Transaction execution completed with [status=")
                 .append(status);
