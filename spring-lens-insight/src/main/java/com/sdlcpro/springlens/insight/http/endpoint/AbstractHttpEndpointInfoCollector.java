@@ -6,29 +6,29 @@ import com.sdlcpro.springlens.util.Preconditions;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Base class for {@link EndpointInfoCollector} implementations, providing shared
+ * Base class for {@link HttpEndpointInfoCollector} implementations, providing shared
  * ID generation and inclusion-matching logic for discovered endpoints.
  *
- * <p>Subclasses implement {@link EndpointInfoCollector#collect}, typically wrapping each
+ * <p>Subclasses implement {@link HttpEndpointInfoCollector#collect}, typically wrapping each
  * candidate handler entry (e.g. a {@code RequestMappingInfo}/{@code HandlerMethod} pair)
- * in an {@link EndpointInfoContext}, filtering it via
- * {@link #isEligibleToCollectInfo(EndpointInfoContext)}, and assigning it an ID via
+ * in an {@link HttpEndpointInfoContext}, filtering it via
+ * {@link #isEligibleToCollectInfo(HttpEndpointInfoContext)}, and assigning it an ID via
  * {@link #nextEndpointInfoId()} before adding it to the result list.</p>
  */
-public abstract class AbstractEndpointInfoCollector implements EndpointInfoCollector {
+public abstract class AbstractHttpEndpointInfoCollector implements HttpEndpointInfoCollector {
 
     private final AtomicInteger idGenerator;
 
-    private final CompositeMatcher<EndpointInfoContext> endpointInfoCollectionMatcher;
+    private final CompositeMatcher<HttpEndpointInfoContext> endpointInfoCollectionMatcher;
 
     /**
      * @param idGenerator                   shared counter for assigning unique endpoint IDs
      * @param endpointInfoCollectionMatcher matcher used to filter eligible endpoint contexts
      * @throws NullPointerException if either argument is {@code null}
      */
-    protected AbstractEndpointInfoCollector(
+    protected AbstractHttpEndpointInfoCollector(
             AtomicInteger idGenerator,
-            CompositeMatcher<EndpointInfoContext> endpointInfoCollectionMatcher) {
+            CompositeMatcher<HttpEndpointInfoContext> endpointInfoCollectionMatcher) {
         this.idGenerator = Preconditions.requireNonNull(idGenerator, "The value of idGenerator must not be null");
         this.endpointInfoCollectionMatcher = Preconditions.requireNonNull(
                 endpointInfoCollectionMatcher, "CompositeMatcher<EndpointInfoContext> must not be null");
@@ -38,7 +38,7 @@ public abstract class AbstractEndpointInfoCollector implements EndpointInfoColle
      * Returns whether the given context is eligible for collection based on the
      * configured matcher.
      */
-    protected boolean isEligibleToCollectInfo(EndpointInfoContext context) {
+    protected boolean isEligibleToCollectInfo(HttpEndpointInfoContext context) {
         return this.endpointInfoCollectionMatcher.matches(context);
     }
 
