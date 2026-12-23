@@ -7,9 +7,9 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class ToolInternalEndpointMatcherTest {
+class ToolInternalHttpEndpointMatcherTest {
 
-    private final ToolInternalEndpointMatcher<ClassProvider> matcher = new ToolInternalEndpointMatcher<>();
+    private final ToolInternalHttpEndpointMatcher<ClassProvider> matcher = new ToolInternalHttpEndpointMatcher<>();
 
     @Test
     void shouldMatchClassAnnotatedAsSpringLensEndpoint() {

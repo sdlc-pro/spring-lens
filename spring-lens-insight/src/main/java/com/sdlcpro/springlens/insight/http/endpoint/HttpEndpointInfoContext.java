@@ -19,7 +19,7 @@ import java.util.Set;
  * @author sdlc-pro
  * @since 1.0
  */
-record EndpointInfoContext(
+record HttpEndpointInfoContext(
         Class<?> clazz,
         String uri,
         Set<HttpRequestMethod> methods,
@@ -30,7 +30,7 @@ record EndpointInfoContext(
      * Compact constructor for {@code EndpointInfoContext} that ensures defensive
      * copying and non-null handling for the HTTP methods set to maintain immutability.
      */
-    EndpointInfoContext {
+    HttpEndpointInfoContext {
         methods = DefensiveCopies.immutableEnumSetOrEmpty(methods);
     }
 

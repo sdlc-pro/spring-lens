@@ -1,19 +1,19 @@
 package com.sdlcpro.springlens.insight.http.endpoint;
 
-import com.sdlcpro.springlens.model.http.endpoint.EndpointInfo;
+import com.sdlcpro.springlens.model.http.endpoint.HttpEndpointInfo;
 import org.springframework.web.servlet.HandlerMapping;
 
 import java.util.List;
 
 /**
- * Strategy interface for extracting {@link EndpointInfo} metadata from a
+ * Strategy interface for extracting {@link HttpEndpointInfo} metadata from a
  * Spring {@link HandlerMapping} implementation.
  *
  * <p>Concrete implementations are responsible for inspecting a specific
  * {@code HandlerMapping} type (e.g. {@code RequestMappingHandlerMapping})
  * and collecting endpoint details relevant to that mapping strategy.</p>
  */
-public interface EndpointInfoCollector {
+public interface HttpEndpointInfoCollector {
 
     /**
      * Evaluates whether this collector is able to process the given
@@ -31,7 +31,7 @@ public interface EndpointInfoCollector {
      * Extracts endpoint metadata from the given {@link HandlerMapping}.
      *
      * @param mapping the handler mapping to inspect
-     * @return a list of {@link EndpointInfo} snapshots discovered within the mapping
+     * @return a list of {@link HttpEndpointInfo} snapshots discovered within the mapping
      */
-    List<EndpointInfo> collect(HandlerMapping mapping);
+    List<HttpEndpointInfo> collect(HandlerMapping mapping);
 }

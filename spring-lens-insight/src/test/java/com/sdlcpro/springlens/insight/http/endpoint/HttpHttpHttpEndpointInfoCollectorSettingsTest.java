@@ -12,12 +12,12 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class EndpointInfoCollectorSettingsTest {
+class HttpHttpHttpEndpointInfoCollectorSettingsTest {
 
     @Test
     @DisplayName("should default excludeUriPatterns to empty set when null")
     void shouldDefaultExcludeUriPatternsToEmptySet() {
-        EndpointInfoCollectorSettings settings = new EndpointInfoCollectorSettings(
+        HttpEndpointInfoCollectorSettings settings = new HttpEndpointInfoCollectorSettings(
                 true,
                 null,
                 EnumSet.of(HttpRequestMethod.GET),
@@ -28,22 +28,22 @@ class EndpointInfoCollectorSettingsTest {
     }
 
     @Test
-    @DisplayName("should default excludeMethods to empty set when null")
+    @DisplayName("should default excludeHttpMethods to empty set when null")
     void shouldDefaultExcludeMethodsToEmptySet() {
-        EndpointInfoCollectorSettings settings = new EndpointInfoCollectorSettings(
+        HttpEndpointInfoCollectorSettings settings = new HttpEndpointInfoCollectorSettings(
                 true,
                 Set.of("/actuator/**"),
                 null,
                 EnumSet.of(HandlerType.CONTROLLER)
         );
 
-        assertTrue(settings.excludeMethods().isEmpty());
+        assertTrue(settings.excludeHttpMethods().isEmpty());
     }
 
     @Test
     @DisplayName("should default excludeHandlerTypes to empty set when null")
     void shouldDefaultExcludeHandlerTypesToEmptySet() {
-        EndpointInfoCollectorSettings settings = new EndpointInfoCollectorSettings(
+        HttpEndpointInfoCollectorSettings settings = new HttpEndpointInfoCollectorSettings(
                 true,
                 Set.of("/actuator/**"),
                 EnumSet.of(HttpRequestMethod.GET),
@@ -56,7 +56,7 @@ class EndpointInfoCollectorSettingsTest {
     @Test
     @DisplayName("should default all null collections to empty sets")
     void shouldDefaultAllNullCollectionsToEmptySets() {
-        EndpointInfoCollectorSettings settings = new EndpointInfoCollectorSettings(
+        HttpEndpointInfoCollectorSettings settings = new HttpEndpointInfoCollectorSettings(
                 false,
                 null,
                 null,
@@ -64,7 +64,7 @@ class EndpointInfoCollectorSettingsTest {
         );
 
         assertTrue(settings.excludeUriPatterns().isEmpty());
-        assertTrue(settings.excludeMethods().isEmpty());
+        assertTrue(settings.excludeHttpMethods().isEmpty());
         assertTrue(settings.excludeHandlerTypes().isEmpty());
     }
 
@@ -77,7 +77,7 @@ class EndpointInfoCollectorSettingsTest {
         var methods = EnumSet.of(HttpRequestMethod.GET);
         var handlerTypes = EnumSet.of(HandlerType.CONTROLLER);
 
-        EndpointInfoCollectorSettings settings = new EndpointInfoCollectorSettings(
+        HttpEndpointInfoCollectorSettings settings = new HttpEndpointInfoCollectorSettings(
                 true,
                 uriPatterns,
                 methods,
@@ -89,14 +89,14 @@ class EndpointInfoCollectorSettingsTest {
         handlerTypes.add(HandlerType.FUNCTIONAL);
 
         assertEquals(Set.of("/internal/**"), settings.excludeUriPatterns());
-        assertEquals(Set.of(HttpRequestMethod.GET), settings.excludeMethods());
+        assertEquals(Set.of(HttpRequestMethod.GET), settings.excludeHttpMethods());
         assertEquals(Set.of(HandlerType.CONTROLLER), settings.excludeHandlerTypes());
     }
 
     @Test
     @DisplayName("should preserve includeToolInternal flag")
     void shouldPreserveIncludeToolInternalFlag() {
-        EndpointInfoCollectorSettings settings = new EndpointInfoCollectorSettings(
+        HttpEndpointInfoCollectorSettings settings = new HttpEndpointInfoCollectorSettings(
                 true,
                 Set.of(),
                 EnumSet.noneOf(HttpRequestMethod.class),

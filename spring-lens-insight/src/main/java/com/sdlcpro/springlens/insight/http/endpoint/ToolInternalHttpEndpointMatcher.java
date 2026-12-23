@@ -16,13 +16,13 @@ import java.util.Set;
  * @param <T> the type of context being matched; it must provide a class
  * @since 1.0.0
  */
-public class ToolInternalEndpointMatcher<T extends ClassProvider> extends AnnotatedClassMatcher<T> {
+public class ToolInternalHttpEndpointMatcher<T extends ClassProvider> extends AnnotatedClassMatcher<T> {
 
     /**
      * Creates a matcher that recognizes classes annotated with
      * {@link SpringLensEndpoint}.
      */
-    public ToolInternalEndpointMatcher() {
+    public ToolInternalHttpEndpointMatcher() {
         super(Set.of(SpringLensEndpoint.class));
     }
 }
