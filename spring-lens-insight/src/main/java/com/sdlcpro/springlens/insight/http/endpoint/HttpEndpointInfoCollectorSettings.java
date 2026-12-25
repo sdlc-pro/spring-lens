@@ -17,7 +17,7 @@ import java.util.Set;
  *     <li>{@code includeToolInternal} determines whether internal framework
  *     endpoints should be included.</li>
  *     <li>{@code excludeUriPatterns} defines URI path patterns to ignore.</li>
- *     <li>{@code excludeMethods} defines HTTP methods to exclude.</li>
+ *     <li>{@code excludeHttpMethods} defines HTTP methods to exclude.</li>
  *     <li>{@code excludeHandlerTypes} defines handler architectures to skip.</li>
  * </ul>
  *
@@ -29,22 +29,22 @@ import java.util.Set;
  *
  * @param includeToolInternal whether internally exposed endpoints should be collected
  * @param excludeUriPatterns  URI path patterns to ignore
- * @param excludeMethods      HTTP methods to exclude
+ * @param excludeHttpMethods      HTTP methods to exclude
  * @param excludeHandlerTypes handler types to exclude
  */
-public record EndpointInfoCollectorSettings(
+public record HttpEndpointInfoCollectorSettings(
         boolean includeToolInternal,
         Set<String> excludeUriPatterns,
-        Set<HttpRequestMethod> excludeMethods,
+        Set<HttpRequestMethod> excludeHttpMethods,
         Set<HandlerType> excludeHandlerTypes
 ) {
 
     /**
      * Creates immutable collector settings.
      */
-    public EndpointInfoCollectorSettings {
+    public HttpEndpointInfoCollectorSettings {
         excludeUriPatterns = DefensiveCopies.immutableSetOrEmpty(excludeUriPatterns);
-        excludeMethods = DefensiveCopies.immutableEnumSetOrEmpty(excludeMethods);
+        excludeHttpMethods = DefensiveCopies.immutableEnumSetOrEmpty(excludeHttpMethods);
         excludeHandlerTypes = DefensiveCopies.immutableEnumSetOrEmpty(excludeHandlerTypes);
     }
 }

@@ -16,8 +16,8 @@ import java.util.stream.Stream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-@DisplayName("EndpointInfo Domain Model Tests")
-class EndpointInfoTest {
+@DisplayName("HttpEndpointInfo Domain Model Tests")
+class HttpEndpointInfoTest {
 
     private static final int VALID_ID = 1;
     private static final String VALID_PATH = "/api/v1/resource";
@@ -25,8 +25,8 @@ class EndpointInfoTest {
     private static final String VALID_METHOD = "handleRequest";
     private static final String VALID_RETURN = "String";
 
-    private static EndpointInfo buildValidEndpoint() {
-        return new EndpointInfo(
+    private static HttpEndpointInfo buildValidEndpoint() {
+        return new HttpEndpointInfo(
                 VALID_ID, VALID_PATH,
                 EnumSet.of(HttpRequestMethod.GET),
                 Set.of("application/json"),
@@ -47,7 +47,7 @@ class EndpointInfoTest {
         @DisplayName("Should reject invalid constructor parameters")
         void shouldRejectInvalidInputs(String testName, int id, String path, EnumSet<HttpRequestMethod> methods,
                                        String handlerClass, String handlerMethod, String returnType, HandlerType hType) {
-            assertThatThrownBy(() -> new EndpointInfo(id, path, methods, Set.of(), Set.of(),
+            assertThatThrownBy(() -> new HttpEndpointInfo(id, path, methods, Set.of(), Set.of(),
                     handlerClass, handlerMethod, List.of(), returnType, hType))
                     .as("Testing case: %s", testName)
                     .isInstanceOf(IllegalArgumentException.class);
@@ -89,8 +89,8 @@ class EndpointInfoTest {
             assertThat(endpoint.produces()).containsExactly("application/xml");
             assertThat(endpoint.handlerClassName()).isEqualTo(VALID_HANDLER);
             assertThat(endpoint.handlerMethodName()).isEqualTo(VALID_METHOD);
-            assertThat(endpoint.methodParameters()).containsExactly("String id", "RequestBody body");
-            assertThat(endpoint.returnType()).isEqualTo(VALID_RETURN);
+            assertThat(endpoint.handlerMethodParams()).containsExactly("String id", "RequestBody body");
+            assertThat(endpoint.handlerMethodReturnType()).isEqualTo(VALID_RETURN);
             assertThat(endpoint.handlerType()).isEqualTo(HandlerType.CONTROLLER);
         }
 
@@ -98,7 +98,7 @@ class EndpointInfoTest {
         @DisplayName("Happy Path: Multiple HTTP methods")
         void testMultipleHttpMethods() {
             var methods = EnumSet.of(HttpRequestMethod.GET, HttpRequestMethod.POST, HttpRequestMethod.PUT);
-            var endpoint = new EndpointInfo(1, VALID_PATH, methods, null, null,
+            var endpoint = new HttpEndpointInfo(1, VALID_PATH, methods, null, null,
                     VALID_HANDLER, VALID_METHOD, null, VALID_RETURN, HandlerType.CONTROLLER);
 
             assertThat(endpoint.httpMethods()).hasSize(3);
@@ -109,7 +109,7 @@ class EndpointInfoTest {
         @DisplayName("Happy Path: All HandlerType variants are accepted")
         void testAllHandlerTypes() {
             for (var type : HandlerType.values()) {
-                var endpoint = new EndpointInfo(1, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), null, null,
+                var endpoint = new HttpEndpointInfo(1, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), null, null,
                         VALID_HANDLER, VALID_METHOD, null, VALID_RETURN, type);
                 assertThat(endpoint.handlerType()).isEqualTo(type);
             }
@@ -118,23 +118,23 @@ class EndpointInfoTest {
         @Test
         @DisplayName("Collection Handling: Graceful null-to-empty conversion")
         void testNullCollections() {
-            var endpoint = new EndpointInfo(1, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), null, null,
+            var endpoint = new HttpEndpointInfo(1, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), null, null,
                     VALID_HANDLER, VALID_METHOD, null, VALID_RETURN, HandlerType.CONTROLLER);
 
             assertThat(endpoint.consumes()).isEmpty();
             assertThat(endpoint.produces()).isEmpty();
-            assertThat(endpoint.methodParameters()).isEmpty();
+            assertThat(endpoint.handlerMethodParams()).isEmpty();
         }
 
         @Test
         @DisplayName("Collection Handling: Empty collections are preserved as-is")
         void testEmptyCollections() {
-            var endpoint = new EndpointInfo(1, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), Set.of(), Set.of(),
+            var endpoint = new HttpEndpointInfo(1, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), Set.of(), Set.of(),
                     VALID_HANDLER, VALID_METHOD, List.of(), VALID_RETURN, HandlerType.CONTROLLER);
 
             assertThat(endpoint.consumes()).isEmpty();
             assertThat(endpoint.produces()).isEmpty();
-            assertThat(endpoint.methodParameters()).isEmpty();
+            assertThat(endpoint.handlerMethodParams()).isEmpty();
         }
 
         @Test
@@ -144,7 +144,7 @@ class EndpointInfoTest {
             var consumes = new HashSet<>(Set.of("c1"));
             var produces = new HashSet<>(Set.of("p1"));
             var params = new ArrayList<>(List.of("arg1"));
-            var endpoint = new EndpointInfo(1, VALID_PATH, methods, consumes, produces,
+            var endpoint = new HttpEndpointInfo(1, VALID_PATH, methods, consumes, produces,
                     VALID_HANDLER, VALID_METHOD, params, VALID_RETURN, HandlerType.CONTROLLER);
 
             methods.add(HttpRequestMethod.POST);
@@ -155,7 +155,7 @@ class EndpointInfoTest {
             assertThat(endpoint.httpMethods()).doesNotContain(HttpRequestMethod.POST);
             assertThat(endpoint.consumes()).doesNotContain("c2");
             assertThat(endpoint.produces()).doesNotContain("p2");
-            assertThat(endpoint.methodParameters()).doesNotContain("arg2");
+            assertThat(endpoint.handlerMethodParams()).doesNotContain("arg2");
         }
 
         @Test
@@ -167,16 +167,16 @@ class EndpointInfoTest {
                     .isInstanceOf(UnsupportedOperationException.class);
             assertThatThrownBy(() -> endpoint.produces().add("text/html"))
                     .isInstanceOf(UnsupportedOperationException.class);
-            assertThatThrownBy(() -> endpoint.methodParameters().add("extra"))
+            assertThatThrownBy(() -> endpoint.handlerMethodParams().add("extra"))
                     .isInstanceOf(UnsupportedOperationException.class);
         }
 
         @Test
         @DisplayName("Record Mechanics: Equality and HashCode for identical instances")
         void testRecordEquality() {
-            var e1 = new EndpointInfo(1, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), null, null,
+            var e1 = new HttpEndpointInfo(1, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), null, null,
                     VALID_HANDLER, VALID_METHOD, null, VALID_RETURN, HandlerType.CONTROLLER);
-            var e2 = new EndpointInfo(1, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), null, null,
+            var e2 = new HttpEndpointInfo(1, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), null, null,
                     VALID_HANDLER, VALID_METHOD, null, VALID_RETURN, HandlerType.CONTROLLER);
 
             assertThat(e1).isEqualTo(e2);
@@ -187,11 +187,11 @@ class EndpointInfoTest {
         @DisplayName("Record Mechanics: Inequality for different instances")
         void testRecordInequality() {
             var base = buildValidEndpoint();
-            var differentId = new EndpointInfo(2, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), null, null,
+            var differentId = new HttpEndpointInfo(2, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), null, null,
                     VALID_HANDLER, VALID_METHOD, null, VALID_RETURN, HandlerType.CONTROLLER);
-            var differentPath = new EndpointInfo(1, "/other", EnumSet.of(HttpRequestMethod.GET), null, null,
+            var differentPath = new HttpEndpointInfo(1, "/other", EnumSet.of(HttpRequestMethod.GET), null, null,
                     VALID_HANDLER, VALID_METHOD, null, VALID_RETURN, HandlerType.CONTROLLER);
-            var differentType = new EndpointInfo(1, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), null, null,
+            var differentType = new HttpEndpointInfo(1, VALID_PATH, EnumSet.of(HttpRequestMethod.GET), null, null,
                     VALID_HANDLER, VALID_METHOD, null, VALID_RETURN, HandlerType.FUNCTIONAL);
 
             assertThat(base).isNotEqualTo(differentId);

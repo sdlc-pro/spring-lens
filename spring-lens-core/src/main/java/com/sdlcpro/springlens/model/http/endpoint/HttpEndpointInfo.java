@@ -21,11 +21,11 @@ import java.util.Set;
  * @param produces          supported response media types
  * @param handlerClassName  fully qualified handler class name
  * @param handlerMethodName handler method name
- * @param methodParameters  ordered method parameter representations
- * @param returnType        handler return type
+ * @param handlerMethodParams  ordered method parameter representations
+ * @param handlerMethodReturnType        handler return type
  * @param handlerType       handler classification
  */
-public record EndpointInfo(
+public record HttpEndpointInfo(
         int id,
         String path,
         Set<HttpRequestMethod> httpMethods,
@@ -33,21 +33,21 @@ public record EndpointInfo(
         Set<String> produces,
         String handlerClassName,
         String handlerMethodName,
-        List<String> methodParameters,
-        String returnType,
+        List<String> handlerMethodParams,
+        String handlerMethodReturnType,
         HandlerType handlerType
 ) {
 
-    public EndpointInfo {
+    public HttpEndpointInfo {
 
         Preconditions.isTrue(
                 id > 0,
-                "EndpointInfo id must be positive value"
+                "The value of id must be positive value"
         );
 
         Preconditions.notNull(
                 path,
-                "EndpointInfo path must not be null"
+                "The value of path must not be null"
         );
 
         Preconditions.notEmpty(
@@ -57,27 +57,27 @@ public record EndpointInfo(
 
         Preconditions.hasText(
                 handlerClassName,
-                "EndpointInfo handlerClassName must be provided"
+                "The value of handlerClassName must be provided"
         );
 
         Preconditions.hasText(
                 handlerMethodName,
-                "EndpointInfo handlerMethodName must be provided"
+                "The value of handlerMethodName must be provided"
         );
 
         Preconditions.hasText(
-                returnType,
-                "EndpointInfo returnType must be provided"
+                handlerMethodReturnType,
+                "The value of handlerMethodReturnType must be provided"
         );
 
         Preconditions.notNull(
                 handlerType,
-                "EndpointInfo handlerType must not be null"
+                "The value of handlerType must not be null"
         );
 
         httpMethods = DefensiveCopies.immutableEnumSetOrEmpty(httpMethods);
         consumes = DefensiveCopies.immutableSetOrEmpty(consumes);
         produces = DefensiveCopies.immutableSetOrEmpty(produces);
-        methodParameters = DefensiveCopies.immutableListOrEmpty(methodParameters);
+        handlerMethodParams = DefensiveCopies.immutableListOrEmpty(handlerMethodParams);
     }
 }

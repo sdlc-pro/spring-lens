@@ -16,11 +16,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Unit test class for validating the behavior of {@link EndpointInfoContext} and its
+ * Unit test class for validating the behavior of {@link HttpEndpointInfoContext} and its
  * interaction with matchers like {@link CompositeMatcher}.
  * Ensures immutability, defensive copying, correct handling of null/edge cases, and proper matching logic.
  */
-class EndpointInfoContextTest {
+class HttpHttpEndpointInfoContextTest {
 
     /**
      * Verifies that the context enforces immutability by performing defensive copies
@@ -31,7 +31,7 @@ class EndpointInfoContextTest {
     void shouldEnforceImmutabilityAndDefensiveCopying() {
         EnumSet<HttpRequestMethod> mutableMethods = EnumSet.of(HttpRequestMethod.GET, HttpRequestMethod.POST);
 
-        EndpointInfoContext context = new EndpointInfoContext(
+        HttpEndpointInfoContext context = new HttpEndpointInfoContext(
                 String.class,
                 "/api/v1/resource",
                 mutableMethods,
@@ -57,7 +57,7 @@ class EndpointInfoContextTest {
     @Test
     @DisplayName("Should handle null request methods gracefully by defaulting to empty")
     void shouldHandleNullMethodsGracefully() {
-        EndpointInfoContext context = new EndpointInfoContext(
+        HttpEndpointInfoContext context = new HttpEndpointInfoContext(
                 Integer.class,
                 "/api/v2/test",
                 null,
@@ -76,7 +76,7 @@ class EndpointInfoContextTest {
     @Test
     @DisplayName("Should handle empty request methods set correctly")
     void shouldHandleEmptyMethodsGracefully() {
-        EndpointInfoContext context = new EndpointInfoContext(
+        HttpEndpointInfoContext context = new HttpEndpointInfoContext(
                 Void.class,
                 "/api/v3/empty",
                 EnumSet.noneOf(HttpRequestMethod.class),
@@ -95,7 +95,7 @@ class EndpointInfoContextTest {
     @DisplayName("Should copy into a new EnumSet rather than referencing input collection")
     void shouldCopyIntoNewEnumSetNotReferenceInput() {
         EnumSet<HttpRequestMethod> original = EnumSet.of(HttpRequestMethod.GET);
-        EndpointInfoContext context = new EndpointInfoContext(
+        HttpEndpointInfoContext context = new HttpEndpointInfoContext(
                 String.class,
                 "/api/test",
                 original,
@@ -114,7 +114,7 @@ class EndpointInfoContextTest {
     @DisplayName("Should support all defined HandlerType enum values")
     void shouldSupportAllHandlerTypes() {
         for (HandlerType type : HandlerType.values()) {
-            EndpointInfoContext context = new EndpointInfoContext(
+            HttpEndpointInfoContext context = new HttpEndpointInfoContext(
                     String.class,
                     "/api/handler",
                     EnumSet.of(HttpRequestMethod.GET),
@@ -131,7 +131,7 @@ class EndpointInfoContextTest {
     @DisplayName("Should support all defined HttpRequestMethod enum values")
     void shouldSupportAllHttpRequestMethods() {
         for (HttpRequestMethod method : HttpRequestMethod.values()) {
-            EndpointInfoContext context = new EndpointInfoContext(
+            HttpEndpointInfoContext context = new HttpEndpointInfoContext(
                     String.class,
                     "/api/method",
                     EnumSet.of(method),
@@ -147,14 +147,14 @@ class EndpointInfoContextTest {
     @Test
     @DisplayName("Should preserve record equality and hash code contracts")
     void shouldPreserveRecordEquality() {
-        EndpointInfoContext first = new EndpointInfoContext(
+        HttpEndpointInfoContext first = new HttpEndpointInfoContext(
                 String.class,
                 "/api/v1/resource",
                 EnumSet.of(HttpRequestMethod.GET, HttpRequestMethod.POST),
                 HandlerType.CONTROLLER
         );
 
-        EndpointInfoContext second = new EndpointInfoContext(
+        HttpEndpointInfoContext second = new HttpEndpointInfoContext(
                 String.class,
                 "/api/v1/resource",
                 EnumSet.of(HttpRequestMethod.POST, HttpRequestMethod.GET),
@@ -171,35 +171,35 @@ class EndpointInfoContextTest {
     @Test
     @DisplayName("Should distinguish different records based on their component fields")
     void shouldDistinguishDifferentRecords() {
-        EndpointInfoContext base = new EndpointInfoContext(
+        HttpEndpointInfoContext base = new HttpEndpointInfoContext(
                 String.class,
                 "/api/v1/resource",
                 EnumSet.of(HttpRequestMethod.GET),
                 HandlerType.CONTROLLER
         );
 
-        EndpointInfoContext differentClass = new EndpointInfoContext(
+        HttpEndpointInfoContext differentClass = new HttpEndpointInfoContext(
                 Integer.class,
                 "/api/v1/resource",
                 EnumSet.of(HttpRequestMethod.GET),
                 HandlerType.CONTROLLER
         );
 
-        EndpointInfoContext differentUri = new EndpointInfoContext(
+        HttpEndpointInfoContext differentUri = new HttpEndpointInfoContext(
                 String.class,
                 "/api/v2/resource",
                 EnumSet.of(HttpRequestMethod.GET),
                 HandlerType.CONTROLLER
         );
 
-        EndpointInfoContext differentMethod = new EndpointInfoContext(
+        HttpEndpointInfoContext differentMethod = new HttpEndpointInfoContext(
                 String.class,
                 "/api/v1/resource",
                 EnumSet.of(HttpRequestMethod.POST),
                 HandlerType.CONTROLLER
         );
 
-        EndpointInfoContext differentHandlerType = new EndpointInfoContext(
+        HttpEndpointInfoContext differentHandlerType = new HttpEndpointInfoContext(
                 String.class,
                 "/api/v1/resource",
                 EnumSet.of(HttpRequestMethod.GET),
@@ -218,7 +218,7 @@ class EndpointInfoContextTest {
     @Test
     @DisplayName("Should have a descriptive toString implementation")
     void shouldHaveDescriptiveToString() {
-        EndpointInfoContext context = new EndpointInfoContext(
+        HttpEndpointInfoContext context = new HttpEndpointInfoContext(
                 String.class,
                 "/api/v1/test",
                 EnumSet.of(HttpRequestMethod.GET),
@@ -239,7 +239,7 @@ class EndpointInfoContextTest {
     @Test
     @DisplayName("Should handle a set containing a single HTTP method correctly")
     void shouldHandleSingleMethodSet() {
-        EndpointInfoContext context = new EndpointInfoContext(
+        HttpEndpointInfoContext context = new HttpEndpointInfoContext(
                 String.class,
                 "/api/v1/single",
                 EnumSet.of(HttpRequestMethod.DELETE),
@@ -257,7 +257,7 @@ class EndpointInfoContextTest {
     @Test
     @DisplayName("Should handle an empty URI string successfully")
     void shouldHandleEmptyUri() {
-        EndpointInfoContext context = new EndpointInfoContext(
+        HttpEndpointInfoContext context = new HttpEndpointInfoContext(
                 String.class,
                 "",
                 EnumSet.of(HttpRequestMethod.GET),
@@ -273,14 +273,14 @@ class EndpointInfoContextTest {
     @Test
     @DisplayName("Should evaluate successfully with a pre-configured CompositeMatcher")
     void shouldEvaluateSuccessfullyWithCompositeMatcher() {
-        EndpointInfoContext context = new EndpointInfoContext(
-                EndpointInfoContextTest.class,
+        HttpEndpointInfoContext context = new HttpEndpointInfoContext(
+                HttpHttpEndpointInfoContextTest.class,
                 "/api/v1/items",
                 EnumSet.of(HttpRequestMethod.GET),
                 HandlerType.CONTROLLER
         );
 
-        CompositeMatcher<EndpointInfoContext> compositeMatcher = buildCompositeMatcher();
+        CompositeMatcher<HttpEndpointInfoContext> compositeMatcher = buildCompositeMatcher();
         assertThat(compositeMatcher.matches(context)).isTrue();
     }
 
@@ -290,10 +290,10 @@ class EndpointInfoContextTest {
     @Test
     @DisplayName("Should construct a CompositeMatcher with no arguments")
     void shouldConstructCompositeMatcherWithNoArgs() {
-        CompositeMatcher<EndpointInfoContext> matcher = new CompositeMatcher<>();
+        CompositeMatcher<HttpEndpointInfoContext> matcher = new CompositeMatcher<>();
 
-        EndpointInfoContext context = new EndpointInfoContext(
-                EndpointInfoContextTest.class,
+        HttpEndpointInfoContext context = new HttpEndpointInfoContext(
+                HttpHttpEndpointInfoContextTest.class,
                 "/api/v1/items",
                 EnumSet.of(HttpRequestMethod.GET),
                 HandlerType.CONTROLLER
@@ -308,12 +308,12 @@ class EndpointInfoContextTest {
     @Test
     @DisplayName("Should add an include matcher via mutation method")
     void shouldAddIncludeMatcherViaMutation() {
-        CompositeMatcher<EndpointInfoContext> matcher = new CompositeMatcher<>();
-        Matcher<EndpointInfoContext> includeMatcher = ctx -> true;
+        CompositeMatcher<HttpEndpointInfoContext> matcher = new CompositeMatcher<>();
+        Matcher<HttpEndpointInfoContext> includeMatcher = ctx -> true;
 
         matcher.addIncludeMatcher(includeMatcher);
 
-        EndpointInfoContext context = new EndpointInfoContext(
+        HttpEndpointInfoContext context = new HttpEndpointInfoContext(
                 String.class,
                 "/api/test",
                 EnumSet.of(HttpRequestMethod.GET),
@@ -328,12 +328,12 @@ class EndpointInfoContextTest {
     @Test
     @DisplayName("Should add an exclude matcher via mutation method")
     void shouldAddExcludeMatcherViaMutation() {
-        CompositeMatcher<EndpointInfoContext> matcher = new CompositeMatcher<>();
-        Matcher<EndpointInfoContext> excludeMatcher = ctx -> false;
+        CompositeMatcher<HttpEndpointInfoContext> matcher = new CompositeMatcher<>();
+        Matcher<HttpEndpointInfoContext> excludeMatcher = ctx -> false;
 
         matcher.addExcludeMatcher(excludeMatcher);
 
-        EndpointInfoContext context = new EndpointInfoContext(
+        HttpEndpointInfoContext context = new HttpEndpointInfoContext(
                 String.class,
                 "/api/test",
                 EnumSet.of(HttpRequestMethod.GET),
@@ -348,15 +348,15 @@ class EndpointInfoContextTest {
     @Test
     @DisplayName("Should handle single method set during CompositeMatcher evaluation")
     void shouldHandleSingleMethodInCompositeMatcherEvaluation() {
-        EndpointInfoContext context = new EndpointInfoContext(
-                EndpointInfoContextTest.class,
+        HttpEndpointInfoContext context = new HttpEndpointInfoContext(
+                HttpHttpEndpointInfoContextTest.class,
                 "/api/v1/items",
                 EnumSet.of(HttpRequestMethod.GET),
                 HandlerType.CONTROLLER
         );
 
-        CompositeMatcher<EndpointInfoContext> matcher = new CompositeMatcher<>(
-                List.of(ctx -> ctx.getClazz().equals(EndpointInfoContextTest.class)),
+        CompositeMatcher<HttpEndpointInfoContext> matcher = new CompositeMatcher<>(
+                List.of(ctx -> ctx.getClazz().equals(HttpHttpEndpointInfoContextTest.class)),
                 Collections.emptyList()
         );
 
@@ -369,14 +369,14 @@ class EndpointInfoContextTest {
     @Test
     @DisplayName("Should handle mismatched context in CompositeMatcher evaluation")
     void shouldHandleMismatchedContextInCompositeMatcher() {
-        EndpointInfoContext context = new EndpointInfoContext(
+        HttpEndpointInfoContext context = new HttpEndpointInfoContext(
                 String.class,
                 "/api/v2/wrong",
                 EnumSet.of(HttpRequestMethod.POST),
                 HandlerType.UNKNOWN
         );
 
-        CompositeMatcher<EndpointInfoContext> compositeMatcher = buildCompositeMatcher();
+        CompositeMatcher<HttpEndpointInfoContext> compositeMatcher = buildCompositeMatcher();
 
         assertThat(compositeMatcher.matches(context)).isFalse();
     }
@@ -384,12 +384,12 @@ class EndpointInfoContextTest {
     /**
      * Helper method to build a standard {@link CompositeMatcher} for testing.
      *
-     * @return a configured bean=instance of {@link CompositeMatcher} for {@link EndpointInfoContext}
+     * @return a configured bean=instance of {@link CompositeMatcher} for {@link HttpEndpointInfoContext}
      */
-    private static CompositeMatcher<EndpointInfoContext> buildCompositeMatcher() {
-        Matcher<EndpointInfoContext> classMatcher = ctx -> ctx.getClazz().equals(EndpointInfoContextTest.class);
-        Matcher<EndpointInfoContext> uriMatcher = ctx -> ctx.getHttpUri().startsWith("/api/v1/");
-        Matcher<EndpointInfoContext> methodMatcher = ctx -> ctx.getHttpRequestMethods().contains(HttpRequestMethod.GET);
+    private static CompositeMatcher<HttpEndpointInfoContext> buildCompositeMatcher() {
+        Matcher<HttpEndpointInfoContext> classMatcher = ctx -> ctx.getClazz().equals(HttpHttpEndpointInfoContextTest.class);
+        Matcher<HttpEndpointInfoContext> uriMatcher = ctx -> ctx.getHttpUri().startsWith("/api/v1/");
+        Matcher<HttpEndpointInfoContext> methodMatcher = ctx -> ctx.getHttpRequestMethods().contains(HttpRequestMethod.GET);
 
         return new CompositeMatcher<>(
                 List.of(classMatcher, uriMatcher, methodMatcher),

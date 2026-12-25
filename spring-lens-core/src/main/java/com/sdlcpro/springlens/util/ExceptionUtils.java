@@ -28,6 +28,14 @@ public final class ExceptionUtils {
         throw new UnsupportedOperationException("ExceptionUtils is an utility class and cannot be instantiated");
     }
 
+    public static String getErrorType(Throwable throwable) {
+        if (throwable == null) {
+            return null;
+        }
+
+        return throwable.getClass().getSimpleName();
+    }
+
     public static ErrorInfo resolveErrorInfo(Throwable throwable) {
         if (throwable == null) {
             return null;
