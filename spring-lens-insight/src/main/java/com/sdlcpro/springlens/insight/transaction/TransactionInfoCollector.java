@@ -5,7 +5,7 @@ import com.sdlcpro.springlens.insight.jdbc.interception.ConnectionLifecycleConte
 import com.sdlcpro.springlens.insight.jdbc.interception.ConnectionLifecycleListener;
 import com.sdlcpro.springlens.insight.util.SafeListenerInvoker;
 import com.sdlcpro.springlens.listener.jdbc.SqlExecutionInfoCollectListener;
-import com.sdlcpro.springlens.listener.transaction.TransactionExecutionInfoListener;
+import com.sdlcpro.springlens.listener.transaction.TransactionInfoListener;
 import com.sdlcpro.springlens.model.ErrorInfo;
 import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionInfo;
 import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionType;
@@ -35,10 +35,10 @@ public final class TransactionInfoCollector implements TransactionPhaseListener,
     private static final ThreadLocal<AtomicInteger> eventSequenceCounterLocal = new ThreadLocal<>();
     private static final ThreadLocal<List<TransactionExecutionEvent>> txExecutionEventLocal = new ThreadLocal<>();
 
-    private final ObjectProvider<TransactionExecutionInfoListener> transactionInfoCollectListenerProvider;
+    private final ObjectProvider<TransactionInfoListener> transactionInfoCollectListenerProvider;
 
     public TransactionInfoCollector(
-            ObjectProvider<TransactionExecutionInfoListener> transactionInfoCollectListenerProvider) {
+            ObjectProvider<TransactionInfoListener> transactionInfoCollectListenerProvider) {
         this.transactionInfoCollectListenerProvider = transactionInfoCollectListenerProvider;
     }
 
@@ -321,7 +321,7 @@ public final class TransactionInfoCollector implements TransactionPhaseListener,
             SafeListenerInvoker.orderedInvoke(
                     this.transactionInfoCollectListenerProvider,
                     transactionInfo,
-                    TransactionExecutionInfoListener::onTransactionInfoCollected
+                    TransactionInfoListener::onTransactionInfoCollected
             );
 
             SafeListenerInvoker.orderedInvoke(
@@ -329,7 +329,7 @@ public final class TransactionInfoCollector implements TransactionPhaseListener,
                     transactionInfo.id(),
                     builder.sqlExecutionInfos(),
                     false,
-                    TransactionExecutionInfoListener::onSqlExecutionAssociated
+                    TransactionInfoListener::onSqlExecutionAssociated
             );
         }
     }
@@ -340,7 +340,7 @@ public final class TransactionInfoCollector implements TransactionPhaseListener,
                 builder.id(),
                 builder.postTxSqlExecutionInfos(),
                 true,
-                TransactionExecutionInfoListener::onSqlExecutionAssociated
+                TransactionInfoListener::onSqlExecutionAssociated
         );
     }
 
@@ -349,7 +349,7 @@ public final class TransactionInfoCollector implements TransactionPhaseListener,
                 this.transactionInfoCollectListenerProvider,
                 builder.id(),
                 Collections.unmodifiableList(txExecutionEventLocal.get()),
-                TransactionExecutionInfoListener::onTransactionEventsCollected
+                TransactionInfoListener::onTransactionEventsCollected
         );
     }
 

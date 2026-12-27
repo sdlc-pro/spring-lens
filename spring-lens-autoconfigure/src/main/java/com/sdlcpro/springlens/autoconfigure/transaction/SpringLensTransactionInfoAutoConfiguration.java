@@ -26,10 +26,10 @@ import org.springframework.transaction.PlatformTransactionManager;
 @Import({
         DatasourceInterceptorConfiguration.class,
         SqlExecutionInfoCollectorConfiguration.class,
-        TransactionExecutionInfoCollectorConfiguration.class,
-        TransactionExecutionInfoStorageConfiguration.class,
+        TransactionInfoCollectorConfiguration.class,
+        TransactionInfoStorageConfiguration.class,
         TransactionManagerInterceptorConfiguration.class,
-        TransactionExecutionInfoHttpExposureConfiguration.class
+        TransactionInfoHttpExposureConfiguration.class
 })
 public class SpringLensTransactionInfoAutoConfiguration {
 

@@ -3,7 +3,7 @@ package com.sdlcpro.springlens.autoconfigure.transaction;
 import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
 import com.sdlcpro.springlens.repository.transaction.TransactionInfoRepository;
 import com.sdlcpro.springlens.storage.transaction.InMemoryTransactionInfoRepository;
-import com.sdlcpro.springlens.storage.transaction.TransactionExecutionInfoPersistenceHandler;
+import com.sdlcpro.springlens.storage.transaction.TransactionInfoPersistenceHandler;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
@@ -16,7 +16,7 @@ import org.springframework.context.annotation.Role;
 @Configuration(proxyBeanMethods = false)
 @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
 @ConditionalOnClass({InMemoryTransactionInfoRepository.class})
-class TransactionExecutionInfoStorageConfiguration {
+class TransactionInfoStorageConfiguration {
 
     @Bean
     @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
@@ -28,9 +28,9 @@ class TransactionExecutionInfoStorageConfiguration {
     @Bean
     @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
     @ConditionalOnBean(TransactionInfoRepository.class)
-    @ConditionalOnMissingBean(TransactionExecutionInfoPersistenceHandler.class)
-    public TransactionExecutionInfoPersistenceHandler transactionExecutionInfoPersistenceHandler(
+    @ConditionalOnMissingBean(TransactionInfoPersistenceHandler.class)
+    public TransactionInfoPersistenceHandler transactionExecutionInfoPersistenceHandler(
             TransactionInfoRepository transactionInfoRepository) {
-        return new TransactionExecutionInfoPersistenceHandler(transactionInfoRepository);
+        return new TransactionInfoPersistenceHandler(transactionInfoRepository);
     }
 }
