@@ -6,3 +6,4 @@ com.sdlcpro.springlens.autoconfigure.bean.condition.SpringLensConditionReportAut
 com.sdlcpro.springlens.autoconfigure.http.request.SpringLensHttpRequestInfoAutoConfiguration
 com.sdlcpro.springlens.autoconfigure.jdbc.datasource.SpringLensDataSourceInfoAutoConfiguration
 com.sdlcpro.springlens.autoconfigure.jdbc.sql.SpringLensSqlExecutionInfoAutoConfiguration
+com.sdlcpro.springlens.autoconfigure.transaction.SpringLensTransactionInfoAutoConfiguration
