@@ -4,7 +4,7 @@ import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
 import com.sdlcpro.springlens.autoconfigure.bean.SpringLensBeanProperties;
 import com.sdlcpro.springlens.insight.bean.BeanInfoCollectorSettings;
 import com.sdlcpro.springlens.insight.bean.definition.BeanDefinitionInfoCollector;
-import com.sdlcpro.springlens.listener.bean.BeanDefinitionInfoCollectListener;
+import com.sdlcpro.springlens.listener.bean.BeanDefinitionInfoCollectionListener;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.context.ApplicationContext;
@@ -21,7 +21,7 @@ class BeanDefinitionInfoCollectorConfiguration {
     @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
     public BeanDefinitionInfoCollector beanDefinitionInfoCollector(
             ApplicationContext context, SpringLensBeanProperties properties,
-            ObjectProvider<BeanDefinitionInfoCollectListener> beanDefinitionInfoCollectListenerProvider) {
+            ObjectProvider<BeanDefinitionInfoCollectionListener> beanDefinitionInfoCollectionListenerProvider) {
 
         SpringLensBeanProperties.Include include = properties.getInclude();
         SpringLensBeanProperties.Exclude exclude = properties.getExclude();
@@ -34,6 +34,6 @@ class BeanDefinitionInfoCollectorConfiguration {
                 exclude.getClasses()
         );
 
-        return new BeanDefinitionInfoCollector(context, settings, beanDefinitionInfoCollectListenerProvider);
+        return new BeanDefinitionInfoCollector(context, settings, beanDefinitionInfoCollectionListenerProvider);
     }
 }

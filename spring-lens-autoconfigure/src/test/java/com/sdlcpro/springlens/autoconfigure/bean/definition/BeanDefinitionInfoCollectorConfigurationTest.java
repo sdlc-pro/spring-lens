@@ -2,7 +2,7 @@ package com.sdlcpro.springlens.autoconfigure.bean.definition;
 
 import com.sdlcpro.springlens.autoconfigure.bean.SpringLensBeanProperties;
 import com.sdlcpro.springlens.insight.bean.definition.BeanDefinitionInfoCollector;
-import com.sdlcpro.springlens.listener.bean.BeanDefinitionInfoCollectListener;
+import com.sdlcpro.springlens.listener.bean.BeanDefinitionInfoCollectionListener;
 import com.sdlcpro.springlens.model.bean.definition.BeanDefinitionInfo;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.config.BeanDefinition;
@@ -82,13 +82,13 @@ class BeanDefinitionInfoCollectorConfigurationTest {
 
     @Test
     void wiresListenerProviderIntoCollector() {
-        BeanDefinitionInfoCollectListener listener = mock(BeanDefinitionInfoCollectListener.class);
+        BeanDefinitionInfoCollectionListener listener = mock(BeanDefinitionInfoCollectionListener.class);
 
         contextRunner
-                .withBean(BeanDefinitionInfoCollectListener.class, () -> listener)
+                .withBean(BeanDefinitionInfoCollectionListener.class, () -> listener)
                 .run(context -> {
                     assertThat(context).hasSingleBean(BeanDefinitionInfoCollector.class);
-                    assertThat(context).hasSingleBean(BeanDefinitionInfoCollectListener.class);
+                    assertThat(context).hasSingleBean(BeanDefinitionInfoCollectionListener.class);
 
                     context.getBean(BeanDefinitionInfoCollector.class).afterSingletonsInstantiated();
 
@@ -99,7 +99,7 @@ class BeanDefinitionInfoCollectorConfigurationTest {
     @Test
     void collectsWithoutRegisteredListeners() {
         contextRunner.run(context -> {
-            assertThat(context).doesNotHaveBean(BeanDefinitionInfoCollectListener.class);
+            assertThat(context).doesNotHaveBean(BeanDefinitionInfoCollectionListener.class);
 
             BeanDefinitionInfoCollector collector = context.getBean(BeanDefinitionInfoCollector.class);
             collector.afterSingletonsInstantiated();
