@@ -17,22 +17,22 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 
-class TransactionExecutionInfoPersistenceHandlerTest {
+class TransactionInfoPersistenceHandlerTest {
 
     private static final String TRANSACTION_INFO_ID = "transaction-1";
 
     private TransactionInfoRepository transactionInfoRepository;
-    private TransactionExecutionInfoPersistenceHandler persistenceHandler;
+    private TransactionInfoPersistenceHandler persistenceHandler;
 
     @BeforeEach
     void setUp() {
         transactionInfoRepository = mock(TransactionInfoRepository.class);
-        persistenceHandler = new TransactionExecutionInfoPersistenceHandler(transactionInfoRepository);
+        persistenceHandler = new TransactionInfoPersistenceHandler(transactionInfoRepository);
     }
 
     @Test
     void shouldRejectNullRepository() {
-        assertThrows(IllegalArgumentException.class, () -> new TransactionExecutionInfoPersistenceHandler(null));
+        assertThrows(IllegalArgumentException.class, () -> new TransactionInfoPersistenceHandler(null));
     }
 
     @Test
