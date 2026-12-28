@@ -4,7 +4,7 @@ import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
 import com.sdlcpro.springlens.insight.jdbc.interception.ConnectionLifecycleContext;
 import com.sdlcpro.springlens.insight.jdbc.interception.ConnectionLifecycleListener;
 import com.sdlcpro.springlens.insight.util.SafeListenerInvoker;
-import com.sdlcpro.springlens.listener.jdbc.SqlExecutionInfoCollectListener;
+import com.sdlcpro.springlens.listener.jdbc.SqlExecutionInfoCollectionListener;
 import com.sdlcpro.springlens.listener.transaction.TransactionInfoListener;
 import com.sdlcpro.springlens.model.ErrorInfo;
 import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionInfo;
@@ -26,7 +26,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 @SpringLensInternalComponent
 public final class TransactionInfoCollector implements TransactionPhaseListener, ConnectionLifecycleListener,
-        SqlExecutionInfoCollectListener {
+        SqlExecutionInfoCollectionListener {
     private static final Logger logger = LoggerFactory.getLogger(TransactionInfoCollector.class);
 
     private static final ThreadLocal<Deque<TransactionInfoBuilder>> txInfoBuilderLocal = new ThreadLocal<>();
