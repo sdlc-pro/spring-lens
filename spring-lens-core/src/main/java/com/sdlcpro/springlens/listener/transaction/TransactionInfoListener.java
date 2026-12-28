@@ -16,7 +16,7 @@ import java.util.List;
  * @see SqlExecutionInfo
  * @see TransactionExecutionEvent
  */
-public interface TransactionExecutionInfoListener {
+public interface TransactionInfoListener {
 
     /**
      * Invoked when a {@link TransactionInfo} record is collected.

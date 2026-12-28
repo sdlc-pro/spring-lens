@@ -1,7 +1,7 @@
 package com.sdlcpro.springlens.storage.transaction;
 
 import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
-import com.sdlcpro.springlens.listener.transaction.TransactionExecutionInfoListener;
+import com.sdlcpro.springlens.listener.transaction.TransactionInfoListener;
 import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionInfo;
 import com.sdlcpro.springlens.model.transaction.TransactionExecutionEvent;
 import com.sdlcpro.springlens.model.transaction.TransactionInfo;
@@ -17,7 +17,7 @@ import java.util.List;
  * @since 2.0.0
  */
 @SpringLensInternalComponent
-public class TransactionExecutionInfoPersistenceHandler implements TransactionExecutionInfoListener {
+public class TransactionInfoPersistenceHandler implements TransactionInfoListener {
 
     private final TransactionInfoRepository transactionInfoRepository;
 
@@ -27,7 +27,7 @@ public class TransactionExecutionInfoPersistenceHandler implements TransactionEx
      * @param transactionInfoRepository repository used to persist transaction telemetry
      * @throws IllegalArgumentException if {@code transactionInfoRepository} is {@code null}
      */
-    public TransactionExecutionInfoPersistenceHandler(TransactionInfoRepository transactionInfoRepository) {
+    public TransactionInfoPersistenceHandler(TransactionInfoRepository transactionInfoRepository) {
         this.transactionInfoRepository = Preconditions.requireNonNull(
                 transactionInfoRepository, "TransactionInfoRepository must not be null");
     }
