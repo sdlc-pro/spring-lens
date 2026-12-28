@@ -12,7 +12,7 @@ import com.sdlcpro.springlens.model.bean.condition.ConditionEvaluationInfo;
  * metadata as reports are collected.
  */
 @FunctionalInterface
-public interface ConditionEvaluationInfoCollectListener {
+public interface ConditionEvaluationInfoCollectionListener {
 
     /**
      * Callback method invoked when a {@link ConditionEvaluationInfo} bean=instance is collected.

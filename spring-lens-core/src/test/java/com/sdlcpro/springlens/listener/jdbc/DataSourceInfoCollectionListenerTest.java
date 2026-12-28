@@ -10,7 +10,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
-class DataSourceInfoCollectListenerTest {
+class DataSourceInfoCollectionListenerTest {
 
     @Test
     void shouldReceiveCollectedDataSourceInfo() {
@@ -35,7 +35,7 @@ class DataSourceInfoCollectListenerTest {
         assertThat(listener.dataSourceInfos).isEmpty();
     }
 
-    private static final class RecordingListener implements DataSourceInfoCollectListener {
+    private static final class RecordingListener implements DataSourceInfoCollectionListener {
         private final List<DataSourceInfo> dataSourceInfos = new ArrayList<>();
         private final List<String> dataSourceIds = new ArrayList<>();
         private final List<ConnectionPoolSnapshot> snapshots = new ArrayList<>();

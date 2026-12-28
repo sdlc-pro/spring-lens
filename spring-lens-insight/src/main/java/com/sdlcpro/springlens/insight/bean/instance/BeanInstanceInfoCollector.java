@@ -4,7 +4,7 @@ import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
 import com.sdlcpro.springlens.constant.SpringFrameworkModule;
 import com.sdlcpro.springlens.insight.bean.BeanInfoCollectionContext;
 import com.sdlcpro.springlens.insight.bean.BeanInfoCollectorSettings;
-import com.sdlcpro.springlens.listener.bean.BeanInstanceInfoCollectListener;
+import com.sdlcpro.springlens.listener.bean.BeanInstanceInfoCollectionListener;
 import com.sdlcpro.springlens.matcher.CompositeMatcher;
 import com.sdlcpro.springlens.model.bean.BeanRole;
 import com.sdlcpro.springlens.model.bean.instance.BeanInstanceInfo;
@@ -135,7 +135,7 @@ public final class BeanInstanceInfoCollector implements BeanPostProcessor {
     }
 
     private void subscribeIfListenerBean(Object bean) {
-        if (bean instanceof BeanInstanceInfoCollectListener listener) {
+        if (bean instanceof BeanInstanceInfoCollectionListener listener) {
             BEAN_INSTANCE_INFO_EVENT_STREAM.subscribe(listener);
         }
     }

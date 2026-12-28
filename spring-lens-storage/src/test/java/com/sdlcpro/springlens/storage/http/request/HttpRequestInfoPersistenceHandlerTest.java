@@ -32,7 +32,7 @@ class HttpRequestInfoPersistenceHandlerTest {
     private HttpRequestInfoPersistenceHandler persistenceHandler;
 
     @Test
-    @DisplayName("should save HttpRequestInfo exactly once when onHttpRequestInfoCollect is called")
+    @DisplayName("should save HttpRequestInfo exactly once when onHttpRequestInfoCollected is called")
     void shouldSaveHttpRequestInfoWhenCollected() {
         HttpRequestData requestData = new HttpRequestData(
                 HttpRequestMethod.GET, "/api/orders", Map.of(), "HTTP/1.1",
@@ -43,7 +43,7 @@ class HttpRequestInfoPersistenceHandlerTest {
                 "4bf92f3577b34da6a3ce929d0e0e4736", requestData, responseData, Instant.now(), 1000L,
                 false, false, null);
 
-        persistenceHandler.onHttpRequestInfoCollect(httpRequestInfo);
+        persistenceHandler.onHttpRequestInfoCollected(httpRequestInfo);
 
         verify(httpRequestInfoRepository, times(1)).save(httpRequestInfo);
         verifyNoMoreInteractions(httpRequestInfoRepository);

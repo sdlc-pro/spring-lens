@@ -3,7 +3,7 @@ package com.sdlcpro.springlens.autoconfigure.http.request;
 import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
 import com.sdlcpro.springlens.insight.http.request.HttpRequestCollectorSettings;
 import com.sdlcpro.springlens.insight.http.request.HttpRequestInfoCollectorFilter;
-import com.sdlcpro.springlens.listener.http.request.HttpRequestInfoCollectListener;
+import com.sdlcpro.springlens.listener.http.request.HttpRequestInfoCollectionListener;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
@@ -25,7 +25,7 @@ class HttpRequestInfoCollectorConfiguration {
     @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
     public HttpRequestInfoCollectorFilter httpRequestInfoCollectorFilter(
             SpringLensHttpRequestProperties properties,
-            ObjectProvider<HttpRequestInfoCollectListener> httpRequestInfoCollectListenerProvider) {
+            ObjectProvider<HttpRequestInfoCollectionListener> httpRequestInfoCollectionListenerProvider) {
 
         var settings = new HttpRequestCollectorSettings(
                 properties.getInclude().getUriPatterns(),
@@ -38,7 +38,7 @@ class HttpRequestInfoCollectorConfiguration {
                 properties.getMaskable().getParams()
         );
 
-        return new HttpRequestInfoCollectorFilter(settings, httpRequestInfoCollectListenerProvider);
+        return new HttpRequestInfoCollectorFilter(settings, httpRequestInfoCollectionListenerProvider);
     }
 
     @Bean

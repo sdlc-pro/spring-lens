@@ -1,7 +1,7 @@
 package com.sdlcpro.springlens.storage.bean.condition;
 
 import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
-import com.sdlcpro.springlens.listener.bean.ConditionEvaluationInfoCollectListener;
+import com.sdlcpro.springlens.listener.bean.ConditionEvaluationInfoCollectionListener;
 import com.sdlcpro.springlens.model.bean.condition.ConditionEvaluationInfo;
 import com.sdlcpro.springlens.repository.bean.ConditionEvaluationInfoRepository;
 
@@ -10,11 +10,11 @@ import com.sdlcpro.springlens.repository.bean.ConditionEvaluationInfoRepository;
  * with storage
  * <p>
  * Listens for {@link ConditionEvaluationInfo} events via
- * {@link ConditionEvaluationInfoCollectListener} and persists them using
+ * {@link ConditionEvaluationInfoCollectionListener} and persists them using
  * {@link ConditionEvaluationInfoRepository}.
  */
 @SpringLensInternalComponent
-public class ConditionEvaluationInfoPersistenceHandler implements ConditionEvaluationInfoCollectListener {
+public class ConditionEvaluationInfoPersistenceHandler implements ConditionEvaluationInfoCollectionListener {
 
     private final ConditionEvaluationInfoRepository conditionEvaluationInfoRepository;
 

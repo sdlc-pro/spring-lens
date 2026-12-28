@@ -1,7 +1,7 @@
 package com.sdlcpro.springlens.storage.jdbc.datasource;
 
 import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
-import com.sdlcpro.springlens.listener.jdbc.DataSourceInfoCollectListener;
+import com.sdlcpro.springlens.listener.jdbc.DataSourceInfoCollectionListener;
 import com.sdlcpro.springlens.model.jdbc.datasource.ConnectionPoolSnapshot;
 import com.sdlcpro.springlens.model.jdbc.datasource.DataSourceInfo;
 import com.sdlcpro.springlens.repository.jdbc.DataSourceInfoRepository;
@@ -11,14 +11,14 @@ import com.sdlcpro.springlens.repository.jdbc.DataSourceInfoRepository;
  * for {@link DataSourceInfo} metadata and {@link ConnectionPoolSnapshot} records.
  *
  * <p>This component listens for collected datasource events via the
- * {@link DataSourceInfoCollectListener} callbacks and delegates persistence to
+ * {@link DataSourceInfoCollectionListener} callbacks and delegates persistence to
  * {@link DataSourceInfoRepository}. Null inputs are ignored, so a missing
  * payload never reaches the repository.</p>
  *
  * @since 2.0.0
  */
 @SpringLensInternalComponent
-public class DataSourceInfoPersistenceHandler implements DataSourceInfoCollectListener {
+public class DataSourceInfoPersistenceHandler implements DataSourceInfoCollectionListener {
 
     private final DataSourceInfoRepository dataSourceInfoRepository;
 

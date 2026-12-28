@@ -1,7 +1,7 @@
 package com.sdlcpro.springlens.insight.bean.instance;
 
 import com.sdlcpro.springlens.model.bean.instance.BeanInstanceInfo;
-import com.sdlcpro.springlens.listener.bean.BeanInstanceInfoCollectListener;
+import com.sdlcpro.springlens.listener.bean.BeanInstanceInfoCollectionListener;
 
 /**
  * Defines a reactive/pub-sub contract for publishing collected BeanInstanceInfo models
@@ -19,5 +19,5 @@ public interface BeanInstanceInfoEventStream {
      *
      * @param listener the callback to register for receiving subsequent bean bean=instance events
      */
-    void subscribe(BeanInstanceInfoCollectListener listener);
+    void subscribe(BeanInstanceInfoCollectionListener listener);
 }

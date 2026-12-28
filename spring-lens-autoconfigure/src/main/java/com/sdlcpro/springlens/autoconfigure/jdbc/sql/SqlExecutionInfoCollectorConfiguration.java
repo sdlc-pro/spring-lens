@@ -2,7 +2,7 @@ package com.sdlcpro.springlens.autoconfigure.jdbc.sql;
 
 import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
 import com.sdlcpro.springlens.insight.jdbc.sql.SqlExecutionInfoCollector;
-import com.sdlcpro.springlens.listener.jdbc.SqlExecutionInfoCollectListener;
+import com.sdlcpro.springlens.listener.jdbc.SqlExecutionInfoCollectionListener;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -19,7 +19,7 @@ public class SqlExecutionInfoCollectorConfiguration {
     @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
     @ConditionalOnMissingBean(SqlExecutionInfoCollector.class)
     public SqlExecutionInfoCollector sqlQueryExecutionInfoCollector(
-            ObjectProvider<SqlExecutionInfoCollectListener> sqlExecutionInfoCollectListenerProvider) {
-        return new SqlExecutionInfoCollector(sqlExecutionInfoCollectListenerProvider);
+            ObjectProvider<SqlExecutionInfoCollectionListener> sqlExecutionInfoCollectionListenerProvider) {
+        return new SqlExecutionInfoCollector(sqlExecutionInfoCollectionListenerProvider);
     }
 }

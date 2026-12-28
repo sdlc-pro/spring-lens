@@ -4,7 +4,7 @@ import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
 import com.sdlcpro.springlens.insight.bean.BeanInfoCollectionContext;
 import com.sdlcpro.springlens.insight.bean.BeanInfoCollectorSettings;
 import com.sdlcpro.springlens.insight.util.SafeListenerInvoker;
-import com.sdlcpro.springlens.listener.bean.BeanDefinitionInfoCollectListener;
+import com.sdlcpro.springlens.listener.bean.BeanDefinitionInfoCollectionListener;
 import com.sdlcpro.springlens.matcher.CompositeMatcher;
 import com.sdlcpro.springlens.model.bean.definition.BeanDefinitionInfo;
 import com.sdlcpro.springlens.util.Preconditions;
@@ -33,15 +33,15 @@ public final class BeanDefinitionInfoCollector implements SmartInitializingSingl
     private static final Logger logger = LoggerFactory.getLogger(BeanDefinitionInfoCollector.class);
 
     private final ApplicationContext context;
-    private final ObjectProvider<BeanDefinitionInfoCollectListener> beanDefinitionInfoCollectListenerProvider;
+    private final ObjectProvider<BeanDefinitionInfoCollectionListener> beanDefinitionInfoCollectionListenerProvider;
     private final CompositeMatcher<BeanInfoCollectionContext> beanDefinitionCollectionMatcher;
 
-    public BeanDefinitionInfoCollector(ApplicationContext context, BeanInfoCollectorSettings settings, ObjectProvider<BeanDefinitionInfoCollectListener> beanDefinitionInfoCollectListenerProvider) {
+    public BeanDefinitionInfoCollector(ApplicationContext context, BeanInfoCollectorSettings settings, ObjectProvider<BeanDefinitionInfoCollectionListener> beanDefinitionInfoCollectionListenerProvider) {
         Preconditions.notNull(context, "ApplicationContext must not be null");
         Preconditions.notNull(settings, "Collector settings must not be null");
         this.context = context;
         this.beanDefinitionCollectionMatcher = createCollectionMatcher(settings);
-        this.beanDefinitionInfoCollectListenerProvider = beanDefinitionInfoCollectListenerProvider;
+        this.beanDefinitionInfoCollectionListenerProvider = beanDefinitionInfoCollectionListenerProvider;
     }
 
     @Override
@@ -122,9 +122,9 @@ public final class BeanDefinitionInfoCollector implements SmartInitializingSingl
     private void publishBeanDefinitionInfo(List<BeanDefinitionInfo> beanDefinitionInfos) {
         for (BeanDefinitionInfo definitionInfo : beanDefinitionInfos) {
             SafeListenerInvoker.invoke(
-                    this.beanDefinitionInfoCollectListenerProvider,
+                    this.beanDefinitionInfoCollectionListenerProvider,
                     definitionInfo,
-                    BeanDefinitionInfoCollectListener::onBeanDefinitionInfoCollected
+                    BeanDefinitionInfoCollectionListener::onBeanDefinitionInfoCollected
             );
         }
     }

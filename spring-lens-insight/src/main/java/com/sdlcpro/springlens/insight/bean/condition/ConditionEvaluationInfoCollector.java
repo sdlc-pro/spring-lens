@@ -4,7 +4,7 @@ import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
 import com.sdlcpro.springlens.constant.SpringFrameworkModule;
 import com.sdlcpro.springlens.insight.support.matcher.PackageMatcher;
 import com.sdlcpro.springlens.insight.util.SafeListenerInvoker;
-import com.sdlcpro.springlens.listener.bean.ConditionEvaluationInfoCollectListener;
+import com.sdlcpro.springlens.listener.bean.ConditionEvaluationInfoCollectionListener;
 import com.sdlcpro.springlens.matcher.CompositeMatcher;
 import com.sdlcpro.springlens.model.bean.condition.ConditionEvaluationInfo;
 import org.slf4j.Logger;
@@ -27,17 +27,17 @@ public final class ConditionEvaluationInfoCollector implements SmartInitializing
 
     private final ApplicationContext context;
     private final ConditionEvaluationInfoGatherer conditionEvaluationInfoGatherer;
-    private final ObjectProvider<ConditionEvaluationInfoCollectListener> conditionEvaluationInfoCollectListenerProvider;
+    private final ObjectProvider<ConditionEvaluationInfoCollectionListener> conditionEvaluationInfoCollectionListenerProvider;
     private final CompositeMatcher<ConditionEvaluationCollectionContext> conditionEvaluationCollectionMatcher;
 
     public ConditionEvaluationInfoCollector(
             ApplicationContext context,
             ConditionEvaluationInfoGatherer conditionEvaluationInfoGatherer,
             ConditionReportSettings settings,
-            ObjectProvider<ConditionEvaluationInfoCollectListener> conditionEvaluationInfoCollectListenerProvider) {
+            ObjectProvider<ConditionEvaluationInfoCollectionListener> conditionEvaluationInfoCollectionListenerProvider) {
         this.context = context;
         this.conditionEvaluationInfoGatherer = conditionEvaluationInfoGatherer;
-        this.conditionEvaluationInfoCollectListenerProvider = conditionEvaluationInfoCollectListenerProvider;
+        this.conditionEvaluationInfoCollectionListenerProvider = conditionEvaluationInfoCollectionListenerProvider;
         this.conditionEvaluationCollectionMatcher = createCollectionMatcher(settings);
     }
 
@@ -112,9 +112,9 @@ public final class ConditionEvaluationInfoCollector implements SmartInitializing
     private void publishConditionEvaluationInfo(List<ConditionEvaluationInfo> conditionEvaluationInfos) {
         for (var conditionEvaluationInfo : conditionEvaluationInfos) {
             SafeListenerInvoker.invoke(
-                    this.conditionEvaluationInfoCollectListenerProvider,
+                    this.conditionEvaluationInfoCollectionListenerProvider,
                     conditionEvaluationInfo,
-                    ConditionEvaluationInfoCollectListener::onConditionEvaluationInfoCollected
+                    ConditionEvaluationInfoCollectionListener::onConditionEvaluationInfoCollected
             );
         }
     }

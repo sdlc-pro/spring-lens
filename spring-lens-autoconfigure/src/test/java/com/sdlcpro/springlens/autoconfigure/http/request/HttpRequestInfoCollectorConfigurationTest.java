@@ -1,7 +1,7 @@
 package com.sdlcpro.springlens.autoconfigure.http.request;
 
 import com.sdlcpro.springlens.insight.http.request.HttpRequestInfoCollectorFilter;
-import com.sdlcpro.springlens.listener.http.request.HttpRequestInfoCollectListener;
+import com.sdlcpro.springlens.listener.http.request.HttpRequestInfoCollectionListener;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -81,20 +81,20 @@ class HttpRequestInfoCollectorConfigurationTest {
 
     @Test
     void wiresListenerProviderIntoFilter() {
-        HttpRequestInfoCollectListener listener = mock(HttpRequestInfoCollectListener.class);
+        HttpRequestInfoCollectionListener listener = mock(HttpRequestInfoCollectionListener.class);
 
         servletRunner
-                .withBean(HttpRequestInfoCollectListener.class, () -> listener)
+                .withBean(HttpRequestInfoCollectionListener.class, () -> listener)
                 .run(context -> {
                     assertThat(context).hasSingleBean(HttpRequestInfoCollectorFilter.class);
-                    assertThat(context).hasSingleBean(HttpRequestInfoCollectListener.class);
+                    assertThat(context).hasSingleBean(HttpRequestInfoCollectionListener.class);
                 });
     }
 
     @Test
     void collectsWithoutRegisteredListeners() {
         servletRunner.run(context -> {
-            assertThat(context).doesNotHaveBean(HttpRequestInfoCollectListener.class);
+            assertThat(context).doesNotHaveBean(HttpRequestInfoCollectionListener.class);
             assertThat(context.getBean(HttpRequestInfoCollectorFilter.class)).isNotNull();
         });
     }
