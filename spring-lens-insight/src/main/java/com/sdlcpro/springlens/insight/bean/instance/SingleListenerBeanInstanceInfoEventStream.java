@@ -1,7 +1,7 @@
 package com.sdlcpro.springlens.insight.bean.instance;
 
 import com.sdlcpro.springlens.insight.util.SafeListenerInvoker;
-import com.sdlcpro.springlens.listener.bean.BeanInstanceInfoCollectListener;
+import com.sdlcpro.springlens.listener.bean.BeanInstanceInfoCollectionListener;
 import com.sdlcpro.springlens.model.bean.instance.BeanInstanceInfo;
 import com.sdlcpro.springlens.util.Preconditions;
 import org.slf4j.Logger;
@@ -18,7 +18,7 @@ public final class SingleListenerBeanInstanceInfoEventStream implements BeanInst
     private volatile State state;
     private final ReentrantLock lock;
     private final Queue<BeanInstanceInfo> buffer;
-    private volatile BeanInstanceInfoCollectListener listener;
+    private volatile BeanInstanceInfoCollectionListener listener;
 
     public SingleListenerBeanInstanceInfoEventStream() {
         this.state = State.BUFFERING;
@@ -48,7 +48,7 @@ public final class SingleListenerBeanInstanceInfoEventStream implements BeanInst
     }
 
     @Override
-    public void subscribe(BeanInstanceInfoCollectListener listener) {
+    public void subscribe(BeanInstanceInfoCollectionListener listener) {
         Preconditions.notNull(listener, "The BeanInstanceInfoCollectListener must not be null");
         if (this.state != State.BUFFERING) {
             logger.info("Bean bean=instance info collector listener already exists; ignoring this new one");
@@ -93,7 +93,7 @@ public final class SingleListenerBeanInstanceInfoEventStream implements BeanInst
         SafeListenerInvoker.invoke(
                 Collections.singleton(this.listener),
                 info,
-                BeanInstanceInfoCollectListener::onBeanInstanceInfoCollected
+                BeanInstanceInfoCollectionListener::onBeanInstanceInfoCollected
         );
     }
 
