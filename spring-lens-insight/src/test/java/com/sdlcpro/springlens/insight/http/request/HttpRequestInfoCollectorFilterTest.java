@@ -1,6 +1,6 @@
 package com.sdlcpro.springlens.insight.http.request;
 
-import com.sdlcpro.springlens.listener.http.request.HttpRequestInfoCollectListener;
+import com.sdlcpro.springlens.listener.http.request.HttpRequestInfoCollectionListener;
 import com.sdlcpro.springlens.model.http.HttpRequestMethod;
 import com.sdlcpro.springlens.model.http.request.HttpRequestInfo;
 import jakarta.servlet.AsyncEvent;
@@ -14,7 +14,6 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Set;
@@ -32,9 +31,9 @@ class HttpRequestInfoCollectorFilterTest {
     }
 
     @SuppressWarnings("unchecked")
-    private static ObjectProvider<HttpRequestInfoCollectListener> providerFor(AtomicReference<HttpRequestInfo> captured) {
-        HttpRequestInfoCollectListener listener = captured::set;
-        ObjectProvider<HttpRequestInfoCollectListener> provider = mock(ObjectProvider.class);
+    private static ObjectProvider<HttpRequestInfoCollectionListener> providerFor(AtomicReference<HttpRequestInfo> captured) {
+        HttpRequestInfoCollectionListener listener = captured::set;
+        ObjectProvider<HttpRequestInfoCollectionListener> provider = mock(ObjectProvider.class);
         when(provider.stream()).thenReturn(Stream.of(listener));
         return provider;
     }

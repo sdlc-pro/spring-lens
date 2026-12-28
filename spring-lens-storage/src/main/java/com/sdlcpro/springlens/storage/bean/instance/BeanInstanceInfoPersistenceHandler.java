@@ -1,7 +1,7 @@
 package com.sdlcpro.springlens.storage.bean.instance;
 
 import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
-import com.sdlcpro.springlens.listener.bean.BeanInstanceInfoCollectListener;
+import com.sdlcpro.springlens.listener.bean.BeanInstanceInfoCollectionListener;
 import com.sdlcpro.springlens.model.bean.instance.BeanInstanceInfo;
 import com.sdlcpro.springlens.repository.bean.BeanInstanceInfoRepository;
 
@@ -12,7 +12,7 @@ import com.sdlcpro.springlens.repository.bean.BeanInstanceInfoRepository;
  * event and persists it using the {@link BeanInstanceInfoRepository}.
  */
 @SpringLensInternalComponent
-public class BeanInstanceInfoPersistenceHandler implements BeanInstanceInfoCollectListener {
+public class BeanInstanceInfoPersistenceHandler implements BeanInstanceInfoCollectionListener {
     private final BeanInstanceInfoRepository beanInstanceInfoRepository;
 
     public BeanInstanceInfoPersistenceHandler(BeanInstanceInfoRepository beanInstanceInfoRepository) {

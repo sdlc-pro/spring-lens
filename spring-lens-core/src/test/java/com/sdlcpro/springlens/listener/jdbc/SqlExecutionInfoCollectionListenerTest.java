@@ -10,12 +10,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 
-class SqlExecutionInfoCollectListenerTest {
+class SqlExecutionInfoCollectionListenerTest {
 
     @Test
     void shouldSupportLambdaExpressionRegistration() {
         List<SqlExecutionInfo> collected = new ArrayList<>();
-        SqlExecutionInfoCollectListener listener = collected::add;
+        SqlExecutionInfoCollectionListener listener = collected::add;
         SqlExecutionInfo info = mock(SqlExecutionInfo.class);
 
         listener.onSqlExecutionInfoCollected(info);
@@ -26,7 +26,7 @@ class SqlExecutionInfoCollectListenerTest {
     @Test
     void shouldSupportMethodReferenceRegistration() {
         RecordingConsumer consumer = new RecordingConsumer();
-        SqlExecutionInfoCollectListener listener = consumer::consume;
+        SqlExecutionInfoCollectionListener listener = consumer::consume;
         SqlExecutionInfo info = mock(SqlExecutionInfo.class);
 
         listener.onSqlExecutionInfoCollected(info);
@@ -39,8 +39,8 @@ class SqlExecutionInfoCollectListenerTest {
         List<String> trace = new ArrayList<>();
         SqlExecutionInfo info = mock(SqlExecutionInfo.class);
 
-        SqlExecutionInfoCollectListener first = ignored -> trace.add("first");
-        SqlExecutionInfoCollectListener second = ignored -> trace.add("second");
+        SqlExecutionInfoCollectionListener first = ignored -> trace.add("first");
+        SqlExecutionInfoCollectionListener second = ignored -> trace.add("second");
 
         first.andThen(second).onSqlExecutionInfoCollected(info);
 
@@ -49,7 +49,7 @@ class SqlExecutionInfoCollectListenerTest {
 
     @Test
     void andThenShouldThrowWhenAfterIsNull() {
-        SqlExecutionInfoCollectListener listener = ignored -> {};
+        SqlExecutionInfoCollectionListener listener = ignored -> {};
 
         assertThatThrownBy(() -> listener.andThen(null))
                 .isInstanceOf(NullPointerException.class);
