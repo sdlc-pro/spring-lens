@@ -1,7 +1,7 @@
 package com.sdlcpro.springlens.storage.transaction;
 
 import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
-import com.sdlcpro.springlens.listener.transaction.TransactionInfoListener;
+import com.sdlcpro.springlens.listener.transaction.TransactionInfoCollectionListener;
 import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionInfo;
 import com.sdlcpro.springlens.model.transaction.TransactionExecutionEvent;
 import com.sdlcpro.springlens.model.transaction.TransactionInfo;
@@ -17,7 +17,7 @@ import java.util.List;
  * @since 2.0.0
  */
 @SpringLensInternalComponent
-public class TransactionInfoPersistenceHandler implements TransactionInfoListener {
+public class TransactionInfoPersistenceHandler implements TransactionInfoCollectionListener {
 
     private final TransactionInfoRepository transactionInfoRepository;
 

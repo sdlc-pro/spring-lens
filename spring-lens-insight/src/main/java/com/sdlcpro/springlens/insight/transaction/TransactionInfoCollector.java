@@ -5,7 +5,7 @@ import com.sdlcpro.springlens.insight.jdbc.interception.ConnectionLifecycleConte
 import com.sdlcpro.springlens.insight.jdbc.interception.ConnectionLifecycleListener;
 import com.sdlcpro.springlens.insight.util.SafeListenerInvoker;
 import com.sdlcpro.springlens.listener.jdbc.SqlExecutionInfoCollectionListener;
-import com.sdlcpro.springlens.listener.transaction.TransactionInfoListener;
+import com.sdlcpro.springlens.listener.transaction.TransactionInfoCollectionListener;
 import com.sdlcpro.springlens.model.ErrorInfo;
 import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionInfo;
 import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionType;
@@ -35,11 +35,11 @@ public final class TransactionInfoCollector implements TransactionPhaseListener,
     private static final ThreadLocal<AtomicInteger> eventSequenceCounterLocal = new ThreadLocal<>();
     private static final ThreadLocal<List<TransactionExecutionEvent>> txExecutionEventLocal = new ThreadLocal<>();
 
-    private final ObjectProvider<TransactionInfoListener> transactionInfoCollectListenerProvider;
+    private final ObjectProvider<TransactionInfoCollectionListener> transactionInfoCollectionListenerProvider;
 
     public TransactionInfoCollector(
-            ObjectProvider<TransactionInfoListener> transactionInfoCollectListenerProvider) {
-        this.transactionInfoCollectListenerProvider = transactionInfoCollectListenerProvider;
+            ObjectProvider<TransactionInfoCollectionListener> transactionInfoCollectionListenerProvider) {
+        this.transactionInfoCollectionListenerProvider = transactionInfoCollectionListenerProvider;
     }
 
     @Override
@@ -319,37 +319,37 @@ public final class TransactionInfoCollector implements TransactionPhaseListener,
             TransactionInfo transactionInfo = builder.build();
 
             SafeListenerInvoker.orderedInvoke(
-                    this.transactionInfoCollectListenerProvider,
+                    this.transactionInfoCollectionListenerProvider,
                     transactionInfo,
-                    TransactionInfoListener::onTransactionInfoCollected
+                    TransactionInfoCollectionListener::onTransactionInfoCollected
             );
 
             SafeListenerInvoker.orderedInvoke(
-                    transactionInfoCollectListenerProvider,
+                    transactionInfoCollectionListenerProvider,
                     transactionInfo.id(),
                     builder.sqlExecutionInfos(),
                     false,
-                    TransactionInfoListener::onSqlExecutionAssociated
+                    TransactionInfoCollectionListener::onSqlExecutionAssociated
             );
         }
     }
 
     private void awarePostTransactionSqlInfos(TransactionInfoBuilder builder) {
         SafeListenerInvoker.orderedInvoke(
-                transactionInfoCollectListenerProvider,
+                transactionInfoCollectionListenerProvider,
                 builder.id(),
                 builder.postTxSqlExecutionInfos(),
                 true,
-                TransactionInfoListener::onSqlExecutionAssociated
+                TransactionInfoCollectionListener::onSqlExecutionAssociated
         );
     }
 
     private void awareTransactionEvents(TransactionInfoBuilder builder) {
         SafeListenerInvoker.orderedInvoke(
-                this.transactionInfoCollectListenerProvider,
+                this.transactionInfoCollectionListenerProvider,
                 builder.id(),
                 Collections.unmodifiableList(txExecutionEventLocal.get()),
-                TransactionInfoListener::onTransactionEventsCollected
+                TransactionInfoCollectionListener::onTransactionEventsCollected
         );
     }
 
