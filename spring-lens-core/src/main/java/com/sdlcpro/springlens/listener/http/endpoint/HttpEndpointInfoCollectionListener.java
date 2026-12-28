@@ -7,7 +7,7 @@ import com.sdlcpro.springlens.model.http.endpoint.HttpEndpointInfo;
  * domain models during framework scanning and route discovery phases.
  */
 @FunctionalInterface
-public interface HttpEndpointInfoListener {
+public interface HttpEndpointInfoCollectionListener {
     /**
      * Callback method triggered when EndpointInfo is collected.
      *
