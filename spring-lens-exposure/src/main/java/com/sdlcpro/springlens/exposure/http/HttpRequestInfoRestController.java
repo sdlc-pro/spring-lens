@@ -1,4 +1,4 @@
-package com.sdlcpro.springlens.exposure.http.request;
+package com.sdlcpro.springlens.exposure.http;
 
 import com.sdlcpro.springlens.annotation.SpringLensEndpoint;
 import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
