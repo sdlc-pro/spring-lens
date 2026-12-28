@@ -22,7 +22,7 @@ import com.sdlcpro.springlens.model.jdbc.datasource.DataSourceInfo;
  * @see DataSourceInfo
  * @see ConnectionPoolSnapshot
  */
-public interface DataSourceInfoCollectListener {
+public interface DataSourceInfoCollectionListener {
 
     /**
      * Invoked when metadata for a datasource has been collected.
