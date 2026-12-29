@@ -4,7 +4,7 @@ import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
 import com.sdlcpro.springlens.insight.jdbc.interception.SqlExecutionContext;
 import com.sdlcpro.springlens.insight.jdbc.interception.SqlExecutionListener;
 import com.sdlcpro.springlens.insight.util.SafeListenerInvoker;
-import com.sdlcpro.springlens.listener.jdbc.SqlExecutionInfoCollectListener;
+import com.sdlcpro.springlens.listener.jdbc.SqlExecutionInfoCollectionListener;
 import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionInfo;
 import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionStatus;
 import com.sdlcpro.springlens.util.ExceptionUtils;
@@ -12,10 +12,10 @@ import org.springframework.beans.factory.ObjectProvider;
 
 @SpringLensInternalComponent
 public final class SqlExecutionInfoCollector implements SqlExecutionListener {
-    private final ObjectProvider<SqlExecutionInfoCollectListener> sqlQueryExecutionInfoCollectListenerProvider;
+    private final ObjectProvider<SqlExecutionInfoCollectionListener> sqlQueryExecutionInfoCollectionListenerProvider;
 
-    public SqlExecutionInfoCollector(ObjectProvider<SqlExecutionInfoCollectListener> sqlQueryExecutionInfoCollectListenerProvider) {
-        this.sqlQueryExecutionInfoCollectListenerProvider = sqlQueryExecutionInfoCollectListenerProvider;
+    public SqlExecutionInfoCollector(ObjectProvider<SqlExecutionInfoCollectionListener> sqlQueryExecutionInfoCollectionListenerProvider) {
+        this.sqlQueryExecutionInfoCollectionListenerProvider = sqlQueryExecutionInfoCollectionListenerProvider;
     }
 
     @Override
@@ -43,9 +43,9 @@ public final class SqlExecutionInfoCollector implements SqlExecutionListener {
 
     private void awareListeners(SqlExecutionInfo sqlExecutionInfo) {
         SafeListenerInvoker.orderedInvoke(
-                sqlQueryExecutionInfoCollectListenerProvider,
+                sqlQueryExecutionInfoCollectionListenerProvider,
                 sqlExecutionInfo,
-                SqlExecutionInfoCollectListener::onSqlExecutionInfoCollected
+                SqlExecutionInfoCollectionListener::onSqlExecutionInfoCollected
         );
     }
 }

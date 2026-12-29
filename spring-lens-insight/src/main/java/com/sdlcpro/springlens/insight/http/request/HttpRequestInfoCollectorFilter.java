@@ -7,7 +7,7 @@ import com.sdlcpro.springlens.insight.http.HttpUriProvider;
 import com.sdlcpro.springlens.insight.support.adapter.AsyncListenerAdapter;
 import com.sdlcpro.springlens.insight.trace.IdGenerator;
 import com.sdlcpro.springlens.insight.util.SafeListenerInvoker;
-import com.sdlcpro.springlens.listener.http.request.HttpRequestInfoCollectListener;
+import com.sdlcpro.springlens.listener.http.request.HttpRequestInfoCollectionListener;
 import com.sdlcpro.springlens.matcher.CompositeMatcher;
 import com.sdlcpro.springlens.model.http.HttpRequestMethod;
 import com.sdlcpro.springlens.model.http.request.HttpHeader;
@@ -43,7 +43,7 @@ import java.util.Set;
 /**
  * Servlet filter that captures an immutable {@link HttpRequestInfo} snapshot for every
  * eligible HTTP request/response transaction and publishes it to any registered
- * {@link HttpRequestInfoCollectListener}.
+ * {@link HttpRequestInfoCollectionListener}.
  *
  * <p>For asynchronously-processed requests (Spring MVC {@code DeferredResult}/{@code Callable}
  * handlers), this filter overrides {@link #shouldNotFilterAsyncDispatch()} so that it is
@@ -61,16 +61,16 @@ public final class HttpRequestInfoCollectorFilter extends OncePerRequestFilter {
             HttpRequestInfoCollectorFilter.class.getName() + ".CAPTURE_STATE";
 
     private final HttpRequestCollectorSettings settings;
-    private final ObjectProvider<HttpRequestInfoCollectListener> listenerProvider;
+    private final ObjectProvider<HttpRequestInfoCollectionListener> httpRequestInfoCollectionListenerProvider;
     private final CompositeMatcher<HttpRequestEligibilityContext> eligibilityMatcher;
 
     public HttpRequestInfoCollectorFilter(
             HttpRequestCollectorSettings settings,
-            ObjectProvider<HttpRequestInfoCollectListener> listenerProvider) {
+            ObjectProvider<HttpRequestInfoCollectionListener> httpRequestInfoCollectionListenerProvider) {
         Preconditions.notNull(settings, "HttpRequestCollectorSettings must not be null");
-        Preconditions.notNull(listenerProvider, "HttpRequestInfoCollectListener provider must not be null");
+        Preconditions.notNull(httpRequestInfoCollectionListenerProvider, "HttpRequestInfoCollectionListener provider must not be null");
         this.settings = settings;
-        this.listenerProvider = listenerProvider;
+        this.httpRequestInfoCollectionListenerProvider = httpRequestInfoCollectionListenerProvider;
         this.eligibilityMatcher = buildEligibilityMatcher(settings);
     }
 
@@ -162,7 +162,11 @@ public final class HttpRequestInfoCollectorFilter extends OncePerRequestFilter {
                 asyncRequest && state.asyncTimeoutOccurred,
                 state.asyncError);
 
-        SafeListenerInvoker.invoke(this.listenerProvider, info, HttpRequestInfoCollectListener::onHttpRequestInfoCollect);
+        SafeListenerInvoker.invoke(
+                this.httpRequestInfoCollectionListenerProvider,
+                info,
+                HttpRequestInfoCollectionListener::onHttpRequestInfoCollected
+        );
     }
 
     private HttpRequestData buildRequestData(HttpServletRequest request) {

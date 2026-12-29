@@ -1,7 +1,7 @@
 package com.sdlcpro.springlens.storage.jdbc.sql;
 
 import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
-import com.sdlcpro.springlens.listener.jdbc.SqlExecutionInfoCollectListener;
+import com.sdlcpro.springlens.listener.jdbc.SqlExecutionInfoCollectionListener;
 import com.sdlcpro.springlens.model.jdbc.sql.SqlExecutionInfo;
 import com.sdlcpro.springlens.repository.jdbc.SqlExecutionInfoRepository;
 
@@ -10,13 +10,13 @@ import com.sdlcpro.springlens.repository.jdbc.SqlExecutionInfoRepository;
  * for {@link SqlExecutionInfo} instances.
  *
  * <p>This component listens for collected {@link SqlExecutionInfo} events
- * via the {@link SqlExecutionInfoCollectListener} callback and delegates
+ * via the {@link SqlExecutionInfoCollectionListener} callback and delegates
  * persistence to {@link SqlExecutionInfoRepository}.</p>
  *
  * @since 1.0.0
  */
 @SpringLensInternalComponent
-public class SqlExecutionInfoPersistenceHandler implements SqlExecutionInfoCollectListener {
+public class SqlExecutionInfoPersistenceHandler implements SqlExecutionInfoCollectionListener {
 
     private final SqlExecutionInfoRepository sqlExecutionInfoRepository;
 

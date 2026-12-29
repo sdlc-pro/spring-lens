@@ -5,7 +5,7 @@ import com.sdlcpro.springlens.insight.jdbc.interception.ConnectionLifecycleConte
 import com.sdlcpro.springlens.insight.jdbc.interception.ConnectionLifecycleListener;
 import com.sdlcpro.springlens.insight.jdbc.interception.SpringLensDataSource;
 import com.sdlcpro.springlens.insight.util.SafeListenerInvoker;
-import com.sdlcpro.springlens.listener.jdbc.DataSourceInfoCollectListener;
+import com.sdlcpro.springlens.listener.jdbc.DataSourceInfoCollectionListener;
 import com.sdlcpro.springlens.model.jdbc.datasource.ConnectionPoolSnapshot;
 import com.sdlcpro.springlens.model.jdbc.datasource.DataSourceInfo;
 import org.slf4j.Logger;
@@ -32,17 +32,17 @@ public class DataSourceInfoCollector implements SmartInitializingSingleton, Conn
     private static final AtomicBoolean INITIALIZED = new AtomicBoolean(false);
 
     private final ObjectProvider<DataSource> dataSourceProvider;
-    private final ObjectProvider<DataSourceInfoCollectListener> dataSourceInfoCollectListenerProvider;
+    private final ObjectProvider<DataSourceInfoCollectionListener> dataSourceInfoCollectionListenerProvider;
     private final ObjectProvider<DataSourcePoolMetadataProvider> poolMetadataObjectProvider;
 
     private final Map<String, Integer> demandConnectionsMap;
     private List<DataSourcePoolMetadataProvider> poolMetadataProviders;
 
     public DataSourceInfoCollector(ObjectProvider<DataSource> dataSourceProvider,
-                                   ObjectProvider<DataSourceInfoCollectListener> dataSourceInfoCollectListenerProvider,
+                                   ObjectProvider<DataSourceInfoCollectionListener> dataSourceInfoCollectionListenerProvider,
                                    ObjectProvider<DataSourcePoolMetadataProvider> poolMetadataObjectProvider) {
         this.dataSourceProvider = dataSourceProvider;
-        this.dataSourceInfoCollectListenerProvider = dataSourceInfoCollectListenerProvider;
+        this.dataSourceInfoCollectionListenerProvider = dataSourceInfoCollectionListenerProvider;
         this.poolMetadataObjectProvider = poolMetadataObjectProvider;
         this.demandConnectionsMap = new ConcurrentHashMap<>();
     }
@@ -174,18 +174,18 @@ public class DataSourceInfoCollector implements SmartInitializingSingleton, Conn
 
     private void awareDataSourceInfo(List<DataSourceInfo> dataSourceInfos) {
         dataSourceInfos.forEach(dataSourceInfo -> SafeListenerInvoker.orderedInvoke(
-                this.dataSourceInfoCollectListenerProvider,
+                this.dataSourceInfoCollectionListenerProvider,
                 dataSourceInfo,
-                DataSourceInfoCollectListener::onDataSourceInfoCollected
+                DataSourceInfoCollectionListener::onDataSourceInfoCollected
         ));
     }
 
     private void awareConnectionPoolSnapshot(String dataSourceId, ConnectionPoolSnapshot connectionPoolSnapshot) {
         SafeListenerInvoker.invoke(
-                this.dataSourceInfoCollectListenerProvider,
+                this.dataSourceInfoCollectionListenerProvider,
                 dataSourceId,
                 connectionPoolSnapshot,
-                DataSourceInfoCollectListener::onConnectionPoolSnapshotCollected
+                DataSourceInfoCollectionListener::onConnectionPoolSnapshotCollected
         );
     }
 }

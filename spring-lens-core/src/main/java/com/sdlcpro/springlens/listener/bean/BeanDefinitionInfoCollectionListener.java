@@ -3,7 +3,7 @@ package com.sdlcpro.springlens.listener.bean;
 import com.sdlcpro.springlens.model.bean.definition.BeanDefinitionInfo;
 
 @FunctionalInterface
-public interface BeanDefinitionInfoCollectListener {
+public interface BeanDefinitionInfoCollectionListener {
     /**
      * Callback method triggered when BeanDefinitionInfo is collected.
      *

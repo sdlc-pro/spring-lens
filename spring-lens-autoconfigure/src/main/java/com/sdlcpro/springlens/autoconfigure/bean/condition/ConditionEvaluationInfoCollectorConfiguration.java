@@ -4,7 +4,7 @@ import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
 import com.sdlcpro.springlens.insight.bean.condition.ConditionEvaluationInfoCollector;
 import com.sdlcpro.springlens.insight.bean.condition.ConditionEvaluationInfoGatherer;
 import com.sdlcpro.springlens.insight.bean.condition.ConditionReportSettings;
-import com.sdlcpro.springlens.listener.bean.ConditionEvaluationInfoCollectListener;
+import com.sdlcpro.springlens.listener.bean.ConditionEvaluationInfoCollectionListener;
 import com.sdlcpro.springlens.model.bean.condition.ConditionEvaluationInfo;
 import com.sdlcpro.springlens.model.bean.condition.ConditionMatch;
 import com.sdlcpro.springlens.model.bean.condition.ConditionOutcome;
@@ -36,7 +36,7 @@ class ConditionEvaluationInfoCollectorConfiguration {
     @Role(BeanDefinition.ROLE_INFRASTRUCTURE)
     public ConditionEvaluationInfoCollector conditionEvaluationInfoCollector(
             ApplicationContext context, SpringLensConditionReportProperties properties,
-            ObjectProvider<ConditionEvaluationInfoCollectListener> conditionEvaluationInfoCollectListenerProvider
+            ObjectProvider<ConditionEvaluationInfoCollectionListener> conditionEvaluationInfoCollectionListenerProvider
     ) {
         var include = properties.getInclude();
         var exclude = properties.getExclude();
@@ -52,7 +52,7 @@ class ConditionEvaluationInfoCollectorConfiguration {
                 context,
                 conditionEvaluationInfoGatherer,
                 settings,
-                conditionEvaluationInfoCollectListenerProvider
+                conditionEvaluationInfoCollectionListenerProvider
         );
     }
 

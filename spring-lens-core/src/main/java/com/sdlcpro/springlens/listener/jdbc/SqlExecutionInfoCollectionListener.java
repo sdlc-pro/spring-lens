@@ -14,7 +14,7 @@ import java.util.Objects;
  * @see SqlExecutionInfo
  */
 @FunctionalInterface
-public interface SqlExecutionInfoCollectListener {
+public interface SqlExecutionInfoCollectionListener {
 
     /**
      * Invoked when a finalized {@link SqlExecutionInfo} record is collected.
@@ -28,10 +28,10 @@ public interface SqlExecutionInfoCollectListener {
      * invokes the {@code after} listener.
      *
      * @param after the subsequent listener to invoke
-     * @return a composed {@link SqlExecutionInfoCollectListener}
+     * @return a composed {@link SqlExecutionInfoCollectionListener}
      * @throws NullPointerException if {@code after} is {@code null}
      */
-    default SqlExecutionInfoCollectListener andThen(SqlExecutionInfoCollectListener after) {
+    default SqlExecutionInfoCollectionListener andThen(SqlExecutionInfoCollectionListener after) {
         Objects.requireNonNull(after, "after listener must not be null");
         return info -> {
             onSqlExecutionInfoCollected(info);
