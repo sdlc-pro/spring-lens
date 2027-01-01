@@ -1,6 +1,6 @@
 package com.sdlcpro.springlens.autoconfigure.http.request;
 
-import com.sdlcpro.springlens.exposure.http.request.HttpRequestInfoRestController;
+import com.sdlcpro.springlens.exposure.http.HttpRequestInfoRestController;
 import com.sdlcpro.springlens.insight.http.request.HttpRequestInfoCollectorFilter;
 import com.sdlcpro.springlens.repository.http.HttpRequestInfoRepository;
 import org.junit.jupiter.api.Test;

@@ -1,7 +1,7 @@
 package com.sdlcpro.springlens.autoconfigure.http.request;
 
 import com.sdlcpro.springlens.annotation.SpringLensInternalComponent;
-import com.sdlcpro.springlens.exposure.http.request.HttpRequestInfoRestController;
+import com.sdlcpro.springlens.exposure.http.HttpRequestInfoRestController;
 import com.sdlcpro.springlens.repository.http.HttpRequestInfoRepository;
 import org.springframework.beans.factory.config.BeanDefinition;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
