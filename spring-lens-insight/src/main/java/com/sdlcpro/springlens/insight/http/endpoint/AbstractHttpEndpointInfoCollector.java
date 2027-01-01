@@ -1,8 +1,13 @@
 package com.sdlcpro.springlens.insight.http.endpoint;
 
 import com.sdlcpro.springlens.matcher.CompositeMatcher;
+import com.sdlcpro.springlens.model.http.endpoint.HttpEndpointInfo;
 import com.sdlcpro.springlens.util.Preconditions;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.web.servlet.HandlerMapping;
 
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -16,6 +21,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * {@link #nextEndpointInfoId()} before adding it to the result list.</p>
  */
 public abstract class AbstractHttpEndpointInfoCollector implements HttpEndpointInfoCollector {
+    private static final Logger logger = LoggerFactory.getLogger(AbstractHttpEndpointInfoCollector.class);
 
     private final AtomicInteger idGenerator;
 
@@ -48,4 +54,19 @@ public abstract class AbstractHttpEndpointInfoCollector implements HttpEndpointI
     protected int nextEndpointInfoId() {
         return this.idGenerator.incrementAndGet();
     }
+
+    @Override
+    public List<HttpEndpointInfo> collect(HandlerMapping mapping) {
+        if (mapping != null && this.supports(mapping)) {
+            try {
+                return this.collectHttpEndpointInfos(mapping);
+            } catch (Exception ex) {
+                logger.debug("Failed to collect the HttpEndpointInfo due to ex: {}", ex.getMessage());
+            }
+        }
+
+        return List.of();
+    }
+
+    protected abstract List<HttpEndpointInfo> collectHttpEndpointInfos(HandlerMapping mapping);
 }
